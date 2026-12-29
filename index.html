@@ -285,6 +285,11 @@ h1,h2,b.n{font-family:"Jersey 10",Rubik,sans-serif;font-weight:400;letter-spacin
 @media(max-width:345px){.stars{width:29px;margin-right:4px}.menu p{letter-spacing:-.02em;font-size:14px;line-height:1.3}.tile>i .face+.face{display:none}.kin .btn{padding-inline:4px;gap:4px;font-size:14px;letter-spacing:-.02em}.tile{letter-spacing:-.03em;gap:6px;padding-inline:6px;font-size:14px}.tile small{font-size:12px;letter-spacing:-.01em}}
 .list .btn>:last-child{white-space:nowrap;flex:none}
 .list .btn>:first-child{white-space:normal}
+.flip{display:flex;align-items:center;gap:8px}
+.flip i{width:46px;height:26px;border:2px solid var(--rim);border-radius:13px;background:var(--ink);position:relative}
+.flip i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--rim)}
+[aria-checked=true] .flip i{background:var(--heal);border-color:var(--edge)}
+[aria-checked=true] .flip i::after{left:23px;background:#fff}
 .camp .items+p{margin:8px 0 10px;font-size:14px;line-height:19px;height:38px;overflow:hidden}
 .c .left{margin:0 0 6px}.c .left.sun{color:var(--sun);font-weight:500}
 .c .about{min-height:38px}
@@ -355,7 +360,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 <main id="app"></main>
 <dialog id="info" class="info c win pad" aria-labelledby="info-name"></dialog>
 <dialog id="picker" class="info c win pad" aria-labelledby="pick-title"></dialog>
-<script src="rules.js?v=0880dced"></script>
+<script src="rules.js?v=77a8959b"></script>
 <script src="effects.js?v=6965e8b5"></script>
 <script src="scene.js?v=e4c56bec"></script>
 <script src="places.js?v=0f35f359"></script>
@@ -883,7 +888,7 @@ function campView() {
       const items = Object.keys(ITEMS).map(k => btn('ci-' + k, 'citem:' + k, `${k} ${g.items[k]}`, gives(k), g.test || !g.items[k] || !g.chars.some(c => canUse(k, asUnit(c))), campItem === k ? 'on' : '')).join('');
       return `<section class="win pad"><div class="items">${items}</div><p class="tip">${campItem ? ITEMS[campItem].about + '. Tap who gets it.' : g.test ? 'Items are used in the battle here. Tap a character to change them.' : g.rush ? fixed ? 'Items for Boss rush only. Tap a character to change abilities and equipment.' : 'For Boss rush only. Tap a character to spend points and equip them.' : 'Tap a character to change them. The next battle locks spent points.'}</p>${meter()}${rows}${fixed ? '<p class="tip">The same four fight all the way.</p>' : `<p class="wait">Waiting.${apart ? '' : ' They get the same XP.'}</p><div class="bench ${benchOf(g)}">${sorted(true).map(tileOf).join('')}${shapes(g)}</div>`}</section>`;
     },
-    Library: () => !page ? `<section class="win pad"><div class="list">${btn('music', 'music', `<span>Music<small>${Music.off ? 'Off. Tap to turn it on' : 'On. Tap to turn it off'}</small></span>`)}${Object.entries({ guide: 'What everything in a battle means', known: `${Object.keys(g.known).length} defeated so far`, units: `All ${Object.keys(UNITS).length} and what they do`, move: 'Copy it to another phone or computer', reset: 'Erase everything and begin again' }).map(([k, about]) => btn('page-' + k, 'page:' + k, `<span>${pages[k]}<small>${about}</small></span>`, '', apart && !['guide', 'known', 'units'].includes(k))).join('')}</div></section>` : {
+    Library: () => !page ? `<section class="win pad"><div class="list">${btn('music', 'music', `<span>Music<small>Plays in the worlds and in battles</small></span><span class="flip">${Music.off ? 'Off' : 'On'}<i></i></span>`).replace('<button', `<button role="switch" aria-checked="${!Music.off}"`)}${Object.entries({ guide: 'What everything in a battle means', known: `${Object.keys(g.known).length} defeated so far`, units: `All ${Object.keys(UNITS).length} and what they do`, move: 'Copy it to another phone or computer', reset: 'Erase everything and begin again' }).map(([k, about]) => btn('page-' + k, 'page:' + k, `<span>${pages[k]}<small>${about}</small></span>`, '', apart && !['guide', 'known', 'units'].includes(k))).join('')}</div></section>` : {
       guide: () => foe ? `<section class="win pad guide">${GUIDE[foe].text()}</section>` : `<section class="win pad"><div class="list">${Object.entries(GUIDE).map(([k, t]) => btn('foe-' + k.replace(/\W/g, ''), 'foe:' + k, `<span>${k}<small>${t.about}</small></span>`)).join('')}</div></section>`,
       known: () => foe ? foeView(foe) : known,
       units: () => `<section class="win pad"><ul class="units">${units}</ul></section>`,

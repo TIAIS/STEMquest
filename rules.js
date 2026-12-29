@@ -379,7 +379,7 @@ const ENEMIES = {
     { name: 'Overclock', below: .4, cycle: ['Index'], speed: 1.3, power: 1.3, burns: .05, about: '30% faster and 30% stronger, but it loses 5% of max HP on each of its turns' }
   ], about: 'Index, which also takes 10% of max MP. From 40% HP 30% faster and stronger, but it loses 5% of max HP on each turn' }
 };
-const ENEMY_HP = { base: 140, perLevel: 25 };
+const ENEMY_HP = { base: 90, perLevel: 25, more: 50 };
 const BATTLES = [
   [1, 'Spark'], [1, 'Boulder', 'Spark'], [1, 'Boulder', 'Pendulum'], [1, 'Spark', 'Spark', 'Pendulum'], [1, 'Boulder', 'Boulder', 'Pendulum'],
   [2, 'Spark', 'Boulder', 'Spark'], [2, 'Boulder', 'Pendulum', 'Pendulum'], [2, 'Boulder', 'Spark', 'Spark', 'Pendulum'],
@@ -672,7 +672,7 @@ function gainXp(c, xp) {
 const TEST_HP = .7, TEST_ITEMS = { Glucose: 0, Battery: 8, Catalyst: 3 };
 
 function makeEnemy(type, lvl) {
-  const t = ENEMIES[type], hp = roundUp((ENEMY_HP.base + ENEMY_HP.perLevel * (lvl - 1)) * (t.hp || 1));
+  const t = ENEMIES[type], hp = roundUp((ENEMY_HP.base + (t.boss || t.fixed ? ENEMY_HP.more : 0) + ENEMY_HP.perLevel * (lvl - 1)) * (t.hp || 1));
   return {
     side: 'enemy', type, lvl, hp, maxHp: hp, row: t.row, guard: false,
     a: Object.fromEntries(ATTRS.map((k, i) => [k, exact(t.base[i] + t.grow[i] * (lvl - 1))]))
