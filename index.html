@@ -81,17 +81,17 @@ h1,h2,b.n{font-family:"Jersey 10",Rubik,sans-serif;font-weight:400;letter-spacin
 .u.can{border-color:var(--sun)}
 .u.on{box-shadow:0 0 0 3px var(--sun)}
 .sheet{display:flex;flex-direction:column}
-.sheet .say{height:57px;font-size:14px;line-height:19px;overflow:hidden}
-.sheet .wait{margin:8px 0 4px;font-size:14px}
+.sheet .say{height:19px;white-space:nowrap;font-size:14px;line-height:19px;overflow:hidden}
 .bench{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 -4px}
 .bench.six{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bench.six .u{height:44px;display:grid;grid-template:23px 14px/auto minmax(0,1fr);place-content:center stretch;align-items:center;justify-items:start;gap:0 5px;padding:0 5px}.bench.six .face{grid-row:1/3}.bench.six .u>span{justify-items:start}
 .bench.eight{grid-template-columns:repeat(4,minmax(0,1fr))}.bench.eight .face{--k:1}.bench.eight .u{gap:0 4px;padding:0 3px}.bench.eight .u b{font-size:17px;letter-spacing:-.02em}@media(max-width:360px){.form .u b.long{font-size:14px}}.bench.eight .u b.long{font-size:clamp(10.5px,3.3vw,13px)}
+.bench.apart{margin-top:14px}
 .shape{border-style:dashed}.shape .face{filter:brightness(0)}.shape b{color:var(--soft)}
 .bench.four{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
 .bench .u:disabled{opacity:.45}.bench .sun{color:var(--sun);font-weight:500}
 .bench .u>span{white-space:nowrap;display:grid;align-content:center;justify-items:center;width:100%;height:14px}
-.camp .wait{margin:6px 0 3px;font-size:14px}.bench+.list{margin-top:12px}
+.bench+.list{margin-top:12px}
 .bench .u{height:66px;padding:0 1px;background:#ffffff14}
 @media(max-width:350px){.bench{gap:2px}.bench .u{font-size:11px}.bench .u b{font-size:16px}.bench.six .u{padding:0 3px}.bench.eight .u{gap:0 2px;padding:0 1px}.bench.eight .u b{font-size:15px}}
 .sheet{padding:12px}
@@ -219,6 +219,7 @@ h1,h2,b.n{font-family:"Jersey 10",Rubik,sans-serif;font-weight:400;letter-spacin
 .tabs [aria-current],.btn.on{outline:2px solid var(--sun);outline-offset:-2px;color:var(--sun)}
 .btn.on small{color:#fff}
 .tabs i{position:absolute;top:-5px;right:2px;min-width:20px;padding:0 5px;background:var(--sun);color:var(--ink);font:19px/19px "Jersey 10",Rubik,sans-serif}
+.foot .btn:not(.go),.foot .go:disabled{background:#2f3f8c}
 .foot .wide{grid-column:1/-1}.foot .btn{white-space:nowrap;padding-inline:2px}
 .foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 12px 12px}
 .pane:has(+.foot){padding-bottom:12px}
@@ -231,11 +232,17 @@ h1,h2,b.n{font-family:"Jersey 10",Rubik,sans-serif;font-weight:400;letter-spacin
 .who .sun{color:var(--sun);font-weight:500}
 .camp .win .plain{margin:10px 0;width:100%}
 .camp .win .plain:last-child{margin-bottom:0}
-.news .btn{margin-top:8px;padding-inline:16px;background:var(--ink);color:#fff}
+.news .btn{margin-top:8px;padding-inline:16px;background:var(--win);color:#fff}
 .camp h2{margin:0 0 8px;font-size:28px;line-height:1}
 .win.pad{padding:12px}
 .news{padding:12px;background:var(--sun);color:var(--ink);box-shadow:0 -4px #fff2b0,0 4px #c98f1c,-4px 0 #fff2b0,4px 0 #c98f1c}
 .news p{margin:2px 0 0}
+.camp .news .r{margin-top:4px}.news h3{margin:9px 0 4px;font-size:13px;line-height:1;font-weight:500}
+.sums{display:flex;gap:6px}.sums div{flex:1 1 0;display:grid;align-content:start;padding:5px 8px;background:#fff2b0}.sums span,.sums small{font-size:13px;line-height:1.2}.sums small{font-weight:700}.sums b{font-size:30px;line-height:1}
+.new2{display:flex;flex-wrap:wrap;gap:0 18px}.new2 .loot>span{min-height:44px}.loot{display:flex;flex-wrap:wrap;gap:6px}.loot>span{display:flex;align-items:center;min-height:32px;padding:2px 9px;background:#fff2b0;font-size:15px}
+.loot .three{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.loot .three span{display:grid;place-items:center;min-height:32px;padding:2px;background:#fff2b0;font-size:clamp(13px,4vw,15px);white-space:nowrap}
+.loot .btn{margin:0;display:flex;align-items:center;gap:9px;padding-inline:11px}.loot .stars{margin:0}
+.info.note{height:230px}.info.note p{color:#fff;font-size:15px}
 .c .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .c .top b{font-size:30px;line-height:1}
 .c .top .btn{white-space:nowrap;flex:none}
@@ -290,7 +297,6 @@ h1,h2,b.n{font-family:"Jersey 10",Rubik,sans-serif;font-weight:400;letter-spacin
 .flip i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--rim)}
 [aria-checked=true] .flip i{background:var(--heal);border-color:var(--edge)}
 [aria-checked=true] .flip i::after{left:23px;background:#fff}
-.camp .items+p{margin:8px 0 10px;font-size:14px;line-height:19px;height:38px;overflow:hidden}
 .c .left{margin:0 0 6px}.c .left.sun{color:var(--sun);font-weight:500}
 .c .about{min-height:38px}
 .c .top small{white-space:nowrap}:is(.pane .c,#info) .top small{width:100%}
@@ -349,7 +355,7 @@ h1,h2,b.n{font-family:"Jersey 10",Rubik,sans-serif;font-weight:400;letter-spacin
 .stage p{flex:1 1 0;min-height:0;overflow-y:auto;margin:2px 0 4px;font-size:14px;line-height:1.3;color:var(--soft)}
 .stage .r,.pane .pad>.r{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .atlas{position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column}
-.atlas .news{position:absolute;z-index:4;inset:10px 12px auto}
+.atlas .news{position:absolute;z-index:4;inset:10px 12px auto;max-height:calc(100% - 20px);overflow-y:auto}
 .atlas .news .r{display:flex;gap:8px}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500}
 @media(max-height:600px){.camp h1{padding-block:8px 4px;font-size:32px}.tabs{padding-block:6px}.tabs .btn{min-height:44px}.foot{padding-bottom:9px}.pane .win.pad{padding-block:8px}.pane:has(+.foot){padding-bottom:10px}}
@@ -360,7 +366,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weig
 <main id="app"></main>
 <dialog id="info" class="info c win pad" aria-labelledby="info-name"></dialog>
 <dialog id="picker" class="info c win pad" aria-labelledby="pick-title"></dialog>
-<script src="rules.js?v=77a8959b"></script>
+<script src="rules.js?v=85507dcc"></script>
 <script src="effects.js?v=6965e8b5"></script>
 <script src="scene.js?v=e4c56bec"></script>
 <script src="places.js?v=0f35f359"></script>
@@ -386,7 +392,7 @@ const faceOf = (u, cls = '') => Scene.icon(u, `${!u.type && g.gold?.[u.name] ? '
 const pct = x => roundUp(x * 100) + '%';
 const attrs = a => ATTRS.map(k => `${k} ${roundUp(a[k])}`).join(', ');
 const btn = (id, act, label, small = '', off = false, cls = '') => `<button id="${id}" class="btn ${cls}" data-act="${act}" ${off ? 'disabled' : ''}>${label}${small && `<small>${small}</small>`}</button>`;
-const nameOf = (k, three) => k.length > 14 ? `<span class="long">${three && ABILITIES[k]?.brief || k}</span>` : k;
+const fit = (k, three) => k.length > 14 ? `<span class="long">${three && ABILITIES[k]?.brief || k}</span>` : k;
 const crowd = t => { const n = {}; t.forEach(x => n[x] = (n[x] || 0) + 1); return Object.entries(n).map(([k, v]) => v > 1 ? `${v} ${k.replace(/y$/, 'ie')}s` : k).join(', '); };
 const foes = i => { const [usual, ...t] = BATTLES[i], l = BATTLES[i].den ? partyLevel(g) : usual, w = BATTLES[i].wave || t.length; return `Level ${l}: ${crowd(t.slice(0, w))}${t.length > w ? `. Then ${crowd(t.slice(w))}` : ''}`; };
 
@@ -480,12 +486,12 @@ const preferred = c => g.last?.[c.name] || { TIME: 'Cast', DIST: 'Throw' }[c.bes
 const firstAttack = u => { const own = u.row === 'front' ? 'Strike' : 'Throw'; return [preferred(u), own, 'Cast'].find(k => canAfford(u, k, g.battle)) || own; };
 const forbidden = b => { const { left } = b.effects.find(e => e.bans); return `Forbidden, ${left} turn${left > 1 ? 's' : ''}`; };
 function mainRows(b, now, last) {
-  const skill = (k, small, off) => btn('s-' + k.replace(' ', ''), 'skill:' + k, nameOf(k, three), small, false, `more ${sub === 'Ability' && sel === k ? 'on' : ''} ${off ? 'off' : ''}`).replace('<button', off ? '<button aria-disabled="true"' : '<button');
+  const skill = (k, small, off) => btn('s-' + k.replace(' ', ''), 'skill:' + k, fit(k, three), small, false, `more ${sub === 'Ability' && sel === k ? 'on' : ''} ${off ? 'off' : ''}`).replace('<button', off ? '<button aria-disabled="true"' : '<button');
   const c = b.collab;
   const own = slotsOf(now), source = gearSum(now, 'source'), copy = openOf(b, now), three = own > SLOTS || source;
   const ability = k => lockOn(b, now, k) ? skill(k, lockOn(b, now, k).bans ? forbidden(b) : `${three ? '' : lockOn(b, now, k).boycott ? 'Boycott, ' : 'Locked, '}${lockOn(b, now, k).left} turn${lockOn(b, now, k).left > 1 ? 's' : ''}`, true) : skill(k, `${ABILITIES[k].gain && !three ? `-${hpCost(now, k)} HP, ` : ''}${mpText(now, k).replace('Ally', 'ally')}${k === 'Exponential' ? (three ? ', ' : ', now ') + pct(powerOf(now, k)) : ABILITIES[k].echo && reached(b, k)[0] ? (three ? ', ' : ', now ') + pct(resonance(now, k, takerOf(b, reached(b, k)[0]))) : ''}`, !canAfford(now, k) || !b.units.some(u => canAim(k, u, now, b) && (!ABILITIES[k].cover || u !== now)));
-  const abilities = Array.from({ length: own }, (_, i) => now.skills[i] ? ability(now.skills[i]) : btn('s-none' + i, '', 'No ability', 'Empty', true)).join('')
-    + (source ? skill(OPEN, copy ? lockOn(b, now, copy) ? 'Not now' : nameOf(copy, true) : 'Nothing yet', !canOpen(now, b) || !b.units.some(u => canAim(copy, u, now, b) && (!ABILITIES[copy].cover || u !== now))) : '');
+  const abilities = Array.from({ length: own }, (_, i) => now.skills[i] ? ability(now.skills[i]) : btn('s-none' + i, '', 'Empty', '&nbsp;', true)).join('')
+    + (source ? skill(OPEN, copy ? lockOn(b, now, copy) ? 'Not now' : fit(copy, true) : 'Nothing yet', !canOpen(now, b) || !b.units.some(u => canAim(copy, u, now, b) && (!ABILITIES[copy].cover || u !== now))) : '');
   const collab = banOn(b, 'Collaborate') ? forbidden(b) : !mayBuild(g) ? `Filling, ${g.meter}%` : c ? unitOf(c.exp) ? `${unitOf(c.exp)} is complete` : `Started by ${unit(b, c.by[0]).name}` : `${g.meter}% to use`;
   return `<div class="r">${btn('m-Attack', 'attack', 'Attack', lockOn(b, now, firstAttack(now)) ? forbidden(b) : firstAttack(now), !canAfford(now, firstAttack(now), b), 'more ' + (sub === 'Attack' ? 'on' : ''))}${btn('m-Collab', 'sel:Collaborate', 'Collaborate', collab, !mayBuild(g), 'go')}</div>
     <div class="r ${three ? 'three' : ''}">${abilities}</div>
@@ -493,15 +499,15 @@ function mainRows(b, now, last) {
 }
 const mainMenu = (b, now) => mainRows(b, now, `<div class="r">${btn('m-Items', 'sub:Items', 'Items', `${Object.values(g.items).reduce((s, n) => s + n, 0)} left`)}${btn('m-Tactics', 'sub:Tactics', 'Tactics', 'Defend, Move, Flee')}</div>`);
 const TACTICS = {
-  Defend: 'Take half damage until your next turn. It takes a normal turn.',
-  Move: 'Go to the other row in your lane, or trade both lane and row with an ally. Quick action, so your turn comes back sooner.'
+  Defend: 'Half damage until your next turn.',
+  Move: 'Change row, or trade places with an ally. Quick action.'
 };
 function menu(b, now, mine) {
-  if (g.screen === 'lost' && g.rush && solo(g)) return `<p class="log" aria-live="polite"><b>The party has fallen.</b> Try again with the same party, or go back to change it.</p><div class="r two">${btn('rush-over', 'rushover', 'Back')}${btn('rush-again', 'rushagain', 'Try again', '', false, 'go')}</div>`;
-  if (g.screen === 'lost' && g.rush) return `<p class="log" aria-live="polite"><b>The party has fallen.</b> You beat ${g.rush.step} of ${RUSH.size}. The next attempt starts from the first boss.</p><div class="r two">${btn('rush-over', 'rushover', 'Back')}</div>`;
-  if (g.screen === 'lost' && inDen(b)) return `<p class="log" aria-live="polite"><b>The party has fallen.</b> ${b.loot ? `The ${b.loot} tokens you had collected are lost. ` : ''}Your HP, MP, items and meter are as when you came in.</p><div class="r two">${btn('den-over', 'denover', 'Leave')}${btn('retry', 'retry', 'Try again', '', false, 'go')}</div>`;
-  if (g.screen === 'lost') return `<p class="log" aria-live="polite"><b>The party has fallen.</b> Restart with the HP, MP, items and meter you came in with.</p><div class="r">${g.test ? btn('regroup', 'regroup', 'Change the party') : ''}${btn('retry', 'retry', 'Restart battle', '', false, 'go')}</div>`;
-  if (b.vacant && !held && !busy) return `<p aria-live="polite"><b>${unit(b, b.vacant.id).name} has to leave.</b> Who takes the place until the next phase?</p><div class="stand">${standIns(g).map(c => `<button id="in-${c.name}" class="btn" data-act="standin:${c.name}" aria-label="${c.name}, HP ${c.hp} of ${fullHp(c)}">${faceOf(c)}<span><b>${c.name}</b>${bar(asUnit(c).hp, fullHp(c))}</span></button>`).join('')}${btn('in-none', 'standin', 'Nobody')}</div>`;
+  if (g.screen === 'lost' && g.rush && solo(g)) return `<p class="log" aria-live="polite"><b>The party has fallen.</b></p><div class="r two">${btn('rush-over', 'rushover', 'Back')}${btn('rush-again', 'rushagain', 'Try again', '', false, 'go')}</div>`;
+  if (g.screen === 'lost' && g.rush) return `<p class="log" aria-live="polite"><b>The party has fallen.</b> You beat ${g.rush.step} of ${RUSH.size}.</p><div class="r two">${btn('rush-over', 'rushover', 'Back')}</div>`;
+  if (g.screen === 'lost' && inDen(b)) return `<p class="log" aria-live="polite"><b>The party has fallen.</b> ${b.loot ? `${b.loot} tokens lost.` : ''}</p><div class="r two">${btn('den-over', 'denover', 'Leave')}${btn('retry', 'retry', 'Try again', '', false, 'go')}</div>`;
+  if (g.screen === 'lost') return `<p class="log" aria-live="polite"><b>The party has fallen.</b></p><div class="r">${g.test ? btn('regroup', 'regroup', 'Change the party') : ''}${btn('retry', 'retry', 'Restart battle', '', false, 'go')}</div>`;
+  if (b.vacant && !held && !busy) return `<p aria-live="polite"><b>${unit(b, b.vacant.id).name} has to leave.</b> Who steps in?</p><div class="stand">${standIns(g).map(c => `<button id="in-${c.name}" class="btn" data-act="standin:${c.name}" aria-label="${c.name}, HP ${c.hp} of ${fullHp(c)}">${faceOf(c)}<span><b>${c.name}</b>${bar(asUnit(c).hp, fullHp(c))}</span></button>`).join('')}${btn('in-none', 'standin', 'Nobody')}</div>`;
   const said = `<span class="heard" aria-live="polite">${b.log.slice(-1)}</span>`;
   if (!mine) {
     const party = alive(b, 'party'), next = now.side === 'party' ? now : unit(b, !held && forecast(b, CHARGE.normal, 30).find(id => party.some(u => u.id === id))) || party[0];
@@ -515,18 +521,18 @@ function menu(b, now, mine) {
     if (told === OPEN) return `<p><b>${OPEN}</b>, ${gearSum(now, 'source')} MP. ${openOf(b, now) ? `Now it is ${openOf(b, now)}: ${ABILITIES[openOf(b, now)].about}` : 'Nobody has used an ability it can copy yet'}. Always the ability used last in the party, except Addition and Average.</p>${foot()}`;
     const a = ABILITIES[told], t = a.byRow && attackOf(now, told);
     const more = t ? ` From the ${rowName(now.row)} row it uses ${t.attr} at ${pct(t.dealt[now.row])}${t.taken.back !== 1 && !a.from ? `, half of that against the rear row` : ''}.` : told === 'Exponential' ? ` Now ${pct(powerOf(now, told))}. The steps cost ${ABILITIES[told].climb.map((_, i) => mpOf(now, told, i)).join(', ')} MP.` : a.over ? ` Its strength is settled when you use it, but the enemy’s defence counts each time.` : told === 'Average' ? ` Now ${share(healShare(told, now.a.TIME, now.lvl))} of max HP each.` : a.heal ? ` Now ${share(healShare(told, now.a.TIME, now.lvl))} of max HP.` : '';
-    return `<p>${lockOn(b, now, told) ? `<b>Locked</b> by ${lockOn(b, now, told).name}, ${lockOn(b, now, told).left} more turns. ` : ''}<b>${told}</b>, ${mpText(now, told).replace('Ally', 'ally')}. ${a.about}.${costs(now, told)}${more}${a.charge === CHARGE.light ? ' Quick action, so your turn comes back sooner.' : ''}</p>${foot()}`;
+    return `<p>${lockOn(b, now, told) ? `<b>Locked</b> by ${lockOn(b, now, told).name}, ${lockOn(b, now, told).left} more turns. ` : ''}<b>${told}</b>, ${mpText(now, told).replace('Ally', 'ally')}. ${a.about}.${costs(now, told)}${more}${a.charge === CHARGE.light ? ' Quick action.' : ''}</p>${foot()}`;
   }
-  if (sub === 'Tactics' && (!sel || sel === 'Move')) return `<p>${sel ? `Tap the green frame or Move again to go there, or tap an ally to trade places.` : 'Choose a tactic.'}</p><div class="r">${btn('m-Defend', 'tactic:Defend', 'Defend', 'Take half', false, 'more')}${btn('m-Move', 'tactic:Move', 'Move', 'Row, lane', false, 'more ' + (sel ? 'on' : ''))}${btn('m-Flee', 'sel:Flee', 'Flee', inDen(b) ? `Keep ${b.loot} T` : fleeCost() ? `-${pct(fleeCost())} HP` : 'No HP lost')}</div>${foot()}`;
-  if (sub === 'Items' && !sel) return `<p>Use an item on an ally. It takes a normal turn.</p><div class="r">${Object.keys(ITEMS).map(k => btn('i-' + k, 'sel:' + k, `${k} ${g.items[k]}`, gives(k), !g.items[k] || !b.units.some(u => u.side === 'party' && canAim(k, u, now, b)))).join('')}</div>${foot()}`;
+  if (sub === 'Tactics' && (!sel || sel === 'Move')) return `<p>${sel ? 'Tap the green frame or an ally.' : ''}</p><div class="r">${btn('m-Defend', 'tactic:Defend', 'Defend', 'Take half', false, 'more')}${btn('m-Move', 'tactic:Move', 'Move', 'Row, lane', false, 'more ' + (sel ? 'on' : ''))}${btn('m-Flee', 'sel:Flee', 'Flee', inDen(b) ? `Keep ${b.loot} T` : fleeCost() ? `-${pct(fleeCost())} HP` : 'No HP lost')}</div>${foot()}`;
+  if (sub === 'Items' && !sel) return `<p></p><div class="r">${Object.keys(ITEMS).map(k => btn('i-' + k, 'sel:' + k, `${k} ${g.items[k]}`, gives(k), !g.items[k] || !b.units.some(u => u.side === 'party' && canAim(k, u, now, b)))).join('')}</div>${foot()}`;
   if (sel === 'Collaborate') return collabMenu(b, now, back);
   if (sel) {
     const t = ATTACKS[sel];
     if (t) return rows(foot());
     if (ABILITIES[sel] || sel === OPEN) return rows(foot());
-    if (ITEMS[sel]) return `<p><b>${sel}.</b> ${ITEMS[sel].about}. Tap ${boycott(b) ? 'yourself' : 'an ally'}.</p>${foot()}`;
+    if (ITEMS[sel]) return `<p><b>${sel}.</b> ${ITEMS[sel].about}.${boycott(b) ? ' Only on yourself.' : ''}</p>${foot()}`;
     const info = {
-      Flee: g.rush && solo(g) ? 'Leave now. You get no tokens, and can try again as often as you like.' : g.rush ? 'Leave now. That ends this attempt, and the next one starts from the first boss.' : inDen(b) ? `Leave now with the ${b.loot} tokens you have collected. It costs no HP.` : `Leave now. No XP or items${fleeCost() ? `, and everyone standing loses ${pct(fleeCost())} of max HP` : ''}.`
+      Flee: g.rush && solo(g) ? 'Leave without tokens.' : g.rush ? 'This ends the attempt.' : inDen(b) ? `Leave with ${b.loot} tokens.` : `Leave without XP or items.${fleeCost() ? ` Everyone standing loses ${pct(fleeCost())} of max HP.` : ''}`
     }[sel];
     return `<p><b>${sel}.</b> ${info}</p>${foot(btn('ok', 'confirm', sel, '', false, 'go'))}`;
   }
@@ -551,8 +557,8 @@ function unitRow(u, exp, b, ids) {
 function collabMenu(b, now, back) {
   const c = b.collab, exp = expNow(), name = unitOf(exp), may = mayExecute(b, now);
   const names = c && c.by.map(id => unit(b, id).name);
-  const head = !c ? 'Change one exponent. Someone else has to execute.'
-    : c.by[0] === now.id ? `${now.name} started this, so someone else has to execute.`
+  const head = !c ? 'Change one exponent. Someone else executes.'
+    : c.by[0] === now.id ? 'Someone else has to execute.'
     : `Started by ${names[0]}${names.length > 1 ? ', joined by ' + names.slice(1).join(' and ') : ''}.`;
   const cols = ATTRS.map((k, i) => {
     const off = draft && draft.i !== i;
@@ -577,11 +583,11 @@ const asUnit = c => ({ hp: Math.min(c.hp, fullHp(c)), maxHp: fullHp(c), mp: Math
 const mpRange = (c, n) => { const l = ABILITIES[n].climb.map((_, i) => mpOf(c, n, i)); return `${Math.min(...l)}–${Math.max(...l)} MP`; };
 const mpText = (c, n) => ABILITIES[n].gain ? `${ABILITIES[n].other ? 'Ally ' : ''}+${ABILITIES[n].gain} MP` : ABILITIES[n].climb && !c.side ? mpRange(c, n) : `${mpOf(c, n)} MP`;
 const costs = (u, n) => { const { gain } = ABILITIES[n], room = u.maxMp - u.mp; return !gain ? '' : ` Now -${hpCost(u, n)} HP${room < gain && !ABILITIES[n].other ? `, and only ${room} MP fits` : ''}.`; };
-const slots = (c, i) => `<div class="slots ${slotsOf(c) > SLOTS ? 'three' : ''}">${Array.from({ length: slotsOf(c) }, (_, k) => `<button id="slot-${i}${k}" class="btn" data-act="slot:${i}:${k}" aria-haspopup="dialog">${c.skills[k] ? nameOf(c.skills[k], slotsOf(c) > SLOTS) : slotsOf(c) > SLOTS ? 'Choose' : 'Choose ability'}<small>${c.skills[k] ? mpText(c, c.skills[k]) : 'Empty'}</small></button>`).join('')}</div>`;
+const slots = (c, i) => `<div class="slots ${slotsOf(c) > SLOTS ? 'three' : ''}">${Array.from({ length: slotsOf(c) }, (_, k) => `<button id="slot-${i}${k}" class="btn" data-act="slot:${i}:${k}" aria-haspopup="dialog">${c.skills[k] ? fit(c.skills[k], slotsOf(c) > SLOTS) : 'Choose'}<small>${c.skills[k] ? mpText(c, c.skills[k]) : '&nbsp;'}</small></button>`).join('')}</div>`;
 const statName = { hp: 'HP', mp: 'MP' };
 const statsOf = t => ['hp', 'mp', ...ATTRS, 'speed'].filter(k => t[k]);
 const effectOf = t => t.tag || statsOf(t).map(k => `+${k === 'mp' ? t[k] : pct(t[k])} ${statName[k] || k}`).join(', ');
-const gearSlots = (c, i) => `<div class="slots">${Array.from({ length: GEAR_SLOTS }, (_, k) => { const t = GEAR[c.gear[k]]; return `<button id="gear-${i}${k}" class="btn" data-act="gear:${i}:${k}" aria-haspopup="dialog">${t ? t.short || t.name : 'Choose gear'}<small>${t ? effectOf(t) : 'Empty'}</small></button>`; }).join('')}</div>`;
+const gearSlots = (c, i) => `<div class="slots">${Array.from({ length: GEAR_SLOTS }, (_, k) => { const t = GEAR[c.gear[k]]; return `<button id="gear-${i}${k}" class="btn" data-act="gear:${i}:${k}" aria-haspopup="dialog">${t ? t.short || t.name : 'Choose'}<small>${t ? effectOf(t) : '&nbsp;'}</small></button>`; }).join('')}</div>`;
 const USES = {
   damage: { label: 'Damage', art: '........## .......### ......###. .....###.. #...###... ##.###.... .####..... ..###..... .##.##.... ##...#....' },
   heal: { label: 'Healing', art: '...####... ...####... ...####... ########## ########## ########## ########## ...####... ...####... ...####...' },
@@ -612,7 +618,7 @@ function wearing(c, k, id) {
     return `${label} <b class="${next > now ? 'up' : next < now ? 'down' : ''}">${next}</b> (${now})`;
   });
   const { cast, lane, about } = GEAR[id], has = lane && laneShare({ ...c, gear: [] }), idle = cast && mpOf({ ...c, gear: [] }, 'Cast') <= cast;
-  return `${about ? about + '. ' : ''}${idle ? `But ${c.name} already casts for ${cast} MP, so it does nothing here. ` : ''}${lane && has >= lane ? `But ${c.name} already does ${pct(has)} more, so it does nothing here. ` : ''}${list.length ? list.join(', ') + '.' : ''}`;
+  return `${about ? about + '. ' : ''}${idle ? `No effect: ${c.name} already casts for ${cast} MP. ` : ''}${lane && has >= lane ? `No effect: ${c.name} already does ${pct(has)} more. ` : ''}${list.length ? list.join(', ') + '.' : ''}`;
 }
 const benchOf = g => { const n = g.chars.filter(c => c.out).length + toMeet(g).length; return n > 6 ? 'six eight' : n > 5 ? 'six' : ''; };
 const shapes = g => toMeet(g).map(p => `<div class="u shape" role="img" aria-label="Someone you have not met">${faceOf(p)}<b>?</b><span></span></div>`).join('');
@@ -625,23 +631,23 @@ function gearView() {
   const { i, k, tab, name: id } = slot, c = g.chars[i], here = c.gear[k], t = GEAR[id], other = id && id !== here && clash(c, k, id), from = t && id !== here && !other && takesFrom(g, c, id);
   const tiles = inOrder(Object.keys(GEAR)).filter(x => tabOf(x) === tab && g.gear[x]).map(x => `<button id="pick-${x}" class="btn tile ${x === id ? 'on' : ''}" data-pick="name:${x}" aria-pressed="${x === id}"><span>${GEAR[x].short || GEAR[x].name}<small>${effectOf(GEAR[x])}</small><small>${stars(x)}</small></span>${owners(x, 'gear')}</button>`).join('');
   const who = !t ? '' : wearers(g, id).map(nameNow).join(' and '), left = t && spare(g, id);
-  const state = !t ? '' : id === here ? `${c.name} wears it here.` : other ? `${c.name} already wears ${other === id ? 'it' : `a ${GEAR[other].name}`} in the other slot${other === id ? '' : ', and can only wear one of a kind'}.` : from ? `${nameNow(from)} wears it now. Choose moves it to ${c.name}.` : who ? `Worn by ${who}. ${left} left.` : 'Nobody wears it.';
-  const loser = !t || other ? null : id === here ? t.room && c : GEAR[here]?.room ? c : t.room && from, back = loser?.skills[SLOTS] ? `<p>${loser.name} then puts back ${loser.skills[SLOTS]}, the third ability.</p>` : '';
+  const state = !t ? '' : id === here ? '' : other ? `${c.name} already wears ${GEAR[other].name}.` : from ? `Moves from ${nameNow(from)}.` : who ? `Worn by ${who}. ${left} left.` : '';
+  const loser = !t || other ? null : id === here ? t.room && c : GEAR[here]?.room ? c : t.room && from, back = loser?.skills[SLOTS] ? `<p>${loser.name} loses ${loser.skills[SLOTS]}, the third ability.</p>` : '';
   return `<div class="top"><span>${faceOf(c)}<b class="n" id="pick-title">${c.name}</b> <small>Equipment ${k + 1} of ${GEAR_SLOTS}</small></span></div>
     ${kindsOf(['Attributes', 'HP, MP, speed'], tab)}
     ${tilesOf(tiles, true)}
-    <div class="tell" aria-live="polite">${t ? `<b>${t.name}</b><small>${effectOf(t)}</small><p>${state}</p>${back}${id === here || other ? '' : `<p>${wearing(c, k, id)}</p>`}${t.hp || t.mp ? `<p>It raises the most ${c.name} can have, but does not heal${t.mp ? ' or give MP' : ''}.</p>` : ''}` : '<p>Tap a thing to read what it does. The small faces show who wears it. A grey one waits outside the party.</p>'}</div>
+    <div class="tell" aria-live="polite">${t ? `<b>${t.name}</b><small>${effectOf(t)}</small>${state && `<p>${state}</p>`}${back}${id === here || other ? '' : `<p>${wearing(c, k, id)}</p>`}` : ''}</div>
     <div class="slots"><button id="pick-back" class="btn" data-pick="back">Back</button><button id="pick-ok" class="btn go" data-pick="ok" ${!t || other ? 'disabled' : ''}>${t && id === here ? 'Take off' : 'Choose'}</button></div>`;
 }
 function pickView() {
   const { i, k, tab, name } = slot, c = g.chars[i], here = c.skills[k], t = ABILITIES[name], other = name && name !== here && c.skills.includes(name), from = t && name !== here && !other && takesFrom(g, c, name, 'skills');
-  const tiles = inOrder(Object.keys(ABILITIES)).filter(n => tabOf(n) === tab && g.skills[n]).map(n => `<button id="pick-${n.replace(' ', '')}" class="btn tile ${n === name ? 'on' : ''}" data-pick="name:${n}" aria-pressed="${n === name}">${useIcon(useOf(ABILITIES[n]))}<span>${nameOf(n, true)}<small>${stars(n)}${mpText(c, n).replace('Ally ', '')}</small></span>${owners(n, 'skills')}</button>`).join('');
+  const tiles = inOrder(Object.keys(ABILITIES)).filter(n => tabOf(n) === tab && g.skills[n]).map(n => `<button id="pick-${n.replace(' ', '')}" class="btn tile ${n === name ? 'on' : ''}" data-pick="name:${n}" aria-pressed="${n === name}">${useIcon(useOf(ABILITIES[n]))}<span>${fit(n, true)}<small>${stars(n)}${mpText(c, n).replace('Ally ', '')}</small></span>${owners(n, 'skills')}</button>`).join('');
   const who = !t ? '' : wearers(g, name, 'skills').map(nameNow).join(' and ');
-  const state = !t ? '' : name === here ? `${c.name} has it here.` : other ? `${c.name} already has it in another slot.` : from ? `${nameNow(from)} has it. Choose moves it here.` : who ? `${who} ${who.includes(' and ') ? 'have' : 'has'} it. ${spare(g, name, 'skills')} left.` : 'Nobody has it.';
+  const state = !t ? '' : name === here ? '' : other ? `${c.name} already has it.` : from ? `Moves from ${nameNow(from)}.` : who ? `Used by ${who}. ${spare(g, name, 'skills')} left.` : '';
   return `<div class="top"><span>${faceOf(c)}<b class="n" id="pick-title">${c.name}</b> <small>Ability ${k + 1} of ${slotsOf(c)}</small></span></div>
     ${kindsOf(['Physical', 'Magic'], tab)}
     ${tilesOf(tiles)}
-    <div class="tell" aria-live="polite">${t ? `<b>${name}</b><small>${useOf(t) === 'mp' ? '' : USES[useOf(t)].label + ', '}${mpText(c, name)}${t.charge === CHARGE.light ? ', quick action' : ''}</small><p>${t.about}. ${strengthOf(c, name)}</p><p>${state}</p>` : '<p>Tap an ability to read what it does. The small faces show who has it. A grey one waits outside the party.</p>'}</div>
+    <div class="tell" aria-live="polite">${t ? `<b>${name}</b><small>${useOf(t) === 'mp' ? '' : USES[useOf(t)].label + ', '}${mpText(c, name)}${t.charge === CHARGE.light ? ', quick action' : ''}</small><p>${t.about}. ${strengthOf(c, name)}</p>${state && `<p>${state}</p>`}` : ''}</div>
     <div class="slots"><button id="pick-back" class="btn" data-pick="back">Back</button><button id="pick-ok" class="btn go" data-pick="ok" ${!t || other ? 'disabled' : ''}>${t && name === here ? 'Remove' : 'Choose'}</button></div>`;
 }
 function formation(i, fixed) {
@@ -650,14 +656,14 @@ function formation(i, fixed) {
   const us = g.chars.map((c, k) => c.out ? '' : `<button id="pos-${k}" data-act="pos:${k}" class="u ${place === k ? 'on' : me ? 'can' : ''}" aria-pressed="${place === k}" style="grid-area:${2 + c.lane}/${c.row === 'front' ? 3 : 4}">${faceOf(c)}<b${c.name.length > 8 ? ' class="long"' : ''}>${c.name}</b></button>`).join('');
   const waiting = g.chars.map((c, k) => c.out ? `<button id="pos-${k}" data-act="pos:${k}" class="u ${place === k ? 'on' : me && !me.out ? 'can' : ''}" aria-pressed="${place === k}">${faceOf(c)}<b${c.name.length > 8 ? ' class="long"' : ''}>${c.name}</b><span>${c.hp > 0 ? bar(asUnit(c).hp, fullHp(c)) : 'Fallen'}</span></button>` : '').join('') + shapes(g);
   const spot = me && !me.out ? `<button id="pos-row" data-act="row:${place}" class="u spot" style="grid-area:${2 + me.lane}/${me.row === 'front' ? 4 : 3}">Move here</button>` : '';
-  return `<section class="sheet win"><p class="say">${me?.out ? `Tap the one ${me.name} should replace.` : me ? `Tap someone to trade places, one who waits to replace ${me.name}, or the empty spot to change row.` : `Tap one of your four, then who should trade with them${fixed ? '' : ', also one who waits'}. Attacks within a lane are ${pct(LANE.bonus)} stronger.`}</p><div class="form"><i style="grid-area:1/1">Rear</i><i style="grid-area:1/2">Front</i><i style="grid-area:1/3">Front</i><i style="grid-area:1/4">Rear</i>${them}${us}${spot}</div>${fixed ? '<p class="wait">The same four fight all the way.</p>' : `<p class="wait">Waiting.${g.rush ? '' : ' They get the same XP.'}</p><div class="bench ${benchOf(g)}">${waiting}</div>`}</section>`;
+  return `<section class="sheet win"><p class="say">Tap two to swap. Same lane +${pct(LANE.bonus)}.</p><div class="form"><i style="grid-area:1/1">Rear</i><i style="grid-area:1/2">Front</i><i style="grid-area:1/3">Front</i><i style="grid-area:1/4">Rear</i>${them}${us}${spot}</div>${fixed ? '' : `<div class="bench apart ${benchOf(g)}">${waiting}</div>`}</section>`;
 }
 function infoView(u) {
   const b = held || g.battle, ours = u.side === 'party', ward = u.side === 'ward', t = ENEMIES[u.type], known = ours || !ward && g.known[u.type], list = effectsOn(b, u);
   const line = (label, now, usual) => { const a = roundUp(now), z = roundUp(usual); return `<div><dt>${label}</dt><dd>${a === z ? `<b>${a}</b>` : `<b class="${a > z ? 'up' : 'down'}">${a}</b> <small>(${z})</small>`}</dd></div>`; };
   const more = kind => { const x = bonus(b, u, kind + ' damage'); return x ? `<div><dt>${kind === 'magic' ? 'Magic' : 'Physical'} damage</dt><dd><b class="up">+${pct(x)}</b></dd></div>` : ''; };
   const worn = (u.gear || []).filter(id => GEAR[id]);
-  const notes = ward ? [`The first computer of the university. If she is smashed, everyone loses ${pct(WARD.loss)} of max HP`, 'If she still stands when the general is down to 30% HP, the meter for Collaborate is filled', 'Cover, Glucose, Addition and Limit work on her'] : ours ? [aboutOf(u), worn.length && 'Wears ' + worn.map(id => `${GEAR[id].name} (${effectOf(GEAR[id])})`).join(' and ')].filter(Boolean) : !known ? [t.endless ? 'Attributes unknown until you have been here once and got away' : 'Attributes unknown until you defeat one'] : [t.about && `Its turns: ${t.about}`, u.rush && extra(u.type), !movable(u) && 'Pull and Push cannot move it', u.home && `It stands in the ${rowName(u.row)} row ${u.held ? 'for one turn' : 'until its next turn'}`].filter(Boolean);
+  const notes = ward ? [`The first computer of the university. If she is smashed, everyone loses ${pct(WARD.loss)} of max HP`, 'If she still stands when the general is down to 30% HP, the meter for Collaborate is filled', 'Cover, Glucose, Addition and Limit work on her'] : ours ? [aboutOf(u), worn.length && 'Wears ' + worn.map(id => `${GEAR[id].name} (${effectOf(GEAR[id])})`).join(' and ')].filter(Boolean) : !known ? [t.endless ? 'Attributes unknown until you have been here once and got away' : 'Attributes unknown until you defeat one'] : [t.about && `Its turns: ${t.about}`, u.rush && extra(u.type, bossNext(u)), !movable(u) && 'Pull and Push cannot move it', u.home && `It stands in the ${rowName(u.row)} row ${u.held ? 'for one turn' : 'until its next turn'}`].filter(Boolean);
   return `<div class="top"><span>${faceOf(u)}<b class="n" id="info-name">${u.name}</b> <small>${ward ? u.hp > 0 ? 'To protect' : 'Smashed' : `Level ${u.lvl}, ${u.hp > 0 ? rowName(u.row) + ' row' : 'fallen'}`}</small></span></div><div class="body">
     <div class="vit">${hidden(b, u) ? '<span>HP hidden</span>' : t?.endless ? '<span>Cannot fall</span>' : `<span>HP ${u.hp}/${u.maxHp}${bar(u.hp, u.maxHp)}</span>`}${ours ? `<span>MP ${u.mp}/${u.maxMp}${bar(u.mp, u.maxMp, 'mp')}</span>` : ''}</div>
     ${known ? `<div class="at">${ATTRS.map(k => `<div${(k === u.best && k !== 'CRNT') || gearSum(u, k) ? ' class="best"' : ''}>${k}<b class="n">${roundUp(u.a[k])}</b></div>`).join('')}</div>` : ''}
@@ -667,7 +673,7 @@ function infoView(u) {
     <footer><button id="info-back" class="btn">Back</button></footer>`;
 }
 
-const extra = k => { const l = ENEMIES[k].phases || [], n = l.flatMap(p => p.rush || []).find(n => BOSS_MOVES[n].about && !l.some(p => p.cycle.includes(n))); return n ? `Only in Boss rush: ${n}. ${BOSS_MOVES[n].about}` : ''; };
+const extra = (k, next) => { const l = ENEMIES[k].phases || [], n = l.flatMap(p => p.rush || []).find(n => BOSS_MOVES[n].about && !l.some(p => p.cycle.includes(n))); return n && n === next ? `${n}: ${BOSS_MOVES[n].about}` : ''; };
 let foe = null;
 function foeView(k) {
   const t = ENEMIES[k], u = makeEnemy(k, t.endless ? partyLevel(g) : BATTLES.find(x => x.includes(k) || x.some(n => ENEMIES[n]?.follows === k || ENEMIES[n]?.merges === k))[0]), row = (label, v) => `<div><dt>${label}</dt><dd><b>${roundUp(v)}</b></dd></div>`;
@@ -676,76 +682,74 @@ function foeView(k) {
   return `<section class="c win pad foe">${Scene.portrait(k)}<div class="top"><span><b class="n">Level ${u.lvl}</b> <small>${t.boss ? (t.mini ? 'Miniboss, ' : 'Boss, ') + rowName(u.row) : rowName(u.row).replace(/^./, x => x.toUpperCase())} row</small></span><span style="white-space:nowrap">${t.endless ? 'Cannot fall' : `HP ${u.maxHp}`}</span></div>
     <div class="at">${ATTRS.map(a => `<div>${a}<b class="n">${roundUp(u.a[a])}</b></div>`).join('')}</div>
     <dl>${row('Speed', speed(u))}${row('Physical defence', ownDefence(u, 'physical'))}${row('Magic defence', ownDefence(u, 'magic'))}</dl>
-    <h3>${t.phases ? 'Phases' : 'Attacks'}</h3><ul>${turns}</ul>${[extra(k), !movable(u) && 'Pull and Push cannot move it'].filter(Boolean).map(x => `<p>${x}.</p>`).join('')}</section>`;
+    <h3>${t.phases ? 'Phases' : 'Attacks'}</h3><ul>${turns}</ul>${!movable(u) ? '<p>Pull and Push cannot move it.</p>' : ''}${t.tale ? `<h3>Story</h3><p>${t.tale}</p>` : ''}</section>`;
 }
 
 const says = l => l.map(([h, t]) => `<h3>${h}</h3><p>${t}</p>`).join('');
 const GUIDE = {
-  'The battle screen': { about: 'What you see and what you can tap', text: () => says([
-    ['Turn order', 'The faces at the top show who acts next, from left to right. The yellow arrow stands over the one who acts now. Before you confirm something, the order shows when that character’s next turn would come.'],
-    ['Hold to read', 'Hold a finger on anyone in the battle to see their exact HP, attributes, defence, speed and effects. The attributes of an enemy are unknown until you have defeated one of its kind.'],
-    ['Attack', 'Tap Attack to aim. A red frame marks the target. Tap Attack again to hit it, or tap another enemy to hit that one instead. Hold Attack to choose between Strike, Throw and Cast.'],
-    ['Abilities', 'They work the same way. The first tap shows with a frame who it is for, red for enemies and green for your own. The second tap uses it, or tap someone else to choose them. Healing starts with the one who needs it the most.'],
-    ['The yellow corner', 'A button with a yellow corner can be held. On an ability it tells what it does, even when you cannot use it. Defend and Move, under Tactics, tell what they do too. In Collaborate, holding a unit plans it.'],
-    ['Numbers over enemies', 'While you aim at a known enemy, the yellow sign shows how much damage it will take. The white sign shows the bonus for standing in the same lane.']]) },
-  'Turns and speed': { about: 'Who acts when, and quick actions', text: () => says([
-    ['Speed', `Speed is ${BASE_SPEED} + CRNT. The higher it is, the sooner the next turn comes. A fast character can act twice before a slow one acts once.`],
-    ['Quick actions', `Most actions take a normal turn. A quick action takes half as long: ${Object.keys(ABILITIES).filter(k => ABILITIES[k].charge === CHARGE.light).join(', ')}, Move, and Collaborate unless you also execute.`],
-    ['Effects', 'How long an effect lasts is counted in turns by anyone, friend or enemy.']]) },
-  'Attacks and rows': { about: 'Strike, Throw, Cast, front and rear', text: () => `<p>Strike uses MASS, Throw uses DIST and Cast uses TIME. How hard they hit depends on the row of the attacker and the row of the target.</p>
+  'The battle screen': { text: () => says([
+    ['Turn order', 'The faces at the top, from left to right. Aim something, and it shows when that character’s next turn would come.'],
+    ['Hold to read', 'Hold a finger on anyone to see HP, attributes, defence and effects. Attributes of an enemy show once you have defeated one of its kind. Buttons with a yellow corner can be held too.'],
+    ['Attack and abilities', 'Tap once to aim and once more to use, or tap another target. Hold Attack to choose between Strike, Throw and Cast.'],
+    ['Numbers over enemies', 'Yellow is the damage a known enemy will take. White is the bonus for the same lane.']]) },
+  'Turns and speed': { text: () => says([
+    ['Speed', `${BASE_SPEED} + CRNT. The higher it is, the sooner the next turn comes.`],
+    ['Quick actions', `Take half as long: ${Object.keys(ABILITIES).filter(k => ABILITIES[k].charge === CHARGE.light).join(', ')}, Move, and Collaborate unless you also execute.`],
+    ['Effects', 'Last a number of turns, counting everyone’s, friend or enemy.']]) },
+  'Attacks and rows': { text: () => `<p>Strike uses MASS, Throw uses DIST and Cast uses TIME. The rows decide how hard they hit.</p>
     <table><tr><th></th>${Object.keys(ATTACKS).map(k => `<th>${k}</th>`).join('')}</tr>${[['From the front', t => t.dealt.front], ['From the rear', t => t.dealt.back], ['Against the front', t => t.taken.front], ['Against the rear', t => t.taken.back]].map(([h, f]) => `<tr><td>${h}</td>${Object.values(ATTACKS).map(t => `<td>${pct(f(t))}</td>`).join('')}</tr>`).join('')}</table>
-    <p>The two are multiplied. Strike from the rear against the rear does ${pct(ATTACKS.Strike.dealt.back * ATTACKS.Strike.taken.back)}.</p>` + says([
-    ['Cost', `Strike and Throw are free, and give ${REGAIN.hit} MP in a battle with a boss or miniboss. Cast costs ${ATTACKS.Cast.mp} MP.`],
-    ['Changing row', 'Use Move under Tactics. A green frame marks your place in the other row. Tap it, or tap Move again, to go there. Pull and Push move enemies. A boss goes back after one turn.']]) },
-  Lanes: { about: 'Why it matters who stands opposite', text: () => says([
-    ['Same lane', `There are ${LANES} lanes from top to bottom. An attack on someone in the same lane does ${pct(LANE.bonus)} more damage, both for you and for the enemies. ${g.chars.some(c => c.name === 'Euclid') ? `For Euclid it is ${pct(laneShare({ name: 'Euclid' }))}, and for` : 'For'} someone with a ${GEAR.lens.name}${g.chars.some(c => c.name === 'Euclid') ? '' : ' it is'} ${pct(GEAR.lens.lane)}.`],
-    ['Who enemies aim at', `Half of the time an ordinary enemy goes for the one in its own lane. Otherwise it picks anyone. Put someone who can take it opposite a strong enemy.`],
-    ['Trading places', 'Use Move under Tactics and tap an ally to trade both lane and row. Under Party you choose where everyone starts.']]) },
-  'Levels and roles': { about: 'What a new level gives', text: () => says([
-    ['A new level', `It gives ${PER_LEVEL.hp} more max HP and ${PER_LEVEL.points} points. Max MP stays the same. The highest level is ${MAX_LEVEL}.`],
-    ['Roles', `Each character has a role. ${PER_LEVEL.own} of the ${PER_LEVEL.points} points goes to the attribute of the role by itself. You spend the other ${PER_LEVEL.points - PER_LEVEL.own} under Party, on any attribute.`],
-    ['When points are locked', 'Points you have spent can be moved until the next battle starts. That locks what everyone has spent, also those who wait. Points nobody has spent stay free.'],
-    ...toMeet(g).length ? [['More characters', 'Some bosses bring someone new to the party when you beat them. The dark shapes under Party are those you have not met.']] : [],
+    <p>The two are multiplied. Strike from rear to rear does ${pct(ATTACKS.Strike.dealt.back * ATTACKS.Strike.taken.back)}.</p>` + says([
+    ['Cost', `Cast costs ${ATTACKS.Cast.mp} MP. Strike and Throw are free, and give ${REGAIN.hit} MP against bosses and minibosses.`],
+    ['Changing row', 'Move, under Tactics, changes your own row. Pull and Push move enemies. A boss goes back after one turn.']]) },
+  Lanes: { text: () => says([
+    ['Same lane', `There are ${LANES} lanes. An attack within a lane does ${pct(LANE.bonus)} more damage, for both sides. ${g.chars.some(c => c.name === 'Euclid') ? `Euclid does ${pct(laneShare({ name: 'Euclid' }))} more, and` : 'With'} a ${GEAR.lens.name}${g.chars.some(c => c.name === 'Euclid') ? ' gives' : ' it is'} ${pct(GEAR.lens.lane)}.`],
+    ['Who enemies aim at', 'Half of the time an ordinary enemy goes for the one in its own lane, otherwise for anyone.'],
+    ['Trading places', 'Use Move and tap an ally to trade both lane and row.']]) },
+  'Levels and roles': { text: () => says([
+    ['A new level', `Gives ${PER_LEVEL.hp} max HP and ${PER_LEVEL.points} points, but no more max MP. The highest level is ${MAX_LEVEL}.`],
+    ['Roles', `${PER_LEVEL.own} of the ${PER_LEVEL.points} points goes to the attribute of the role. You spend the other ${PER_LEVEL.points - PER_LEVEL.own}.`],
+    ['Locked points', 'Spent points can be moved until the next battle starts. Unspent points are always free.'],
+    ...toMeet(g).length ? [['More characters', 'Some bosses bring someone new when you beat them.']] : [],
     ['Who has which role', ATTRS.map(k => `${k}: ${g.chars.filter(c => roleOf(c) === k).map(c => c.name).join(', ')}.`).join(' ')]]) },
-  'Damage and defence': { about: 'What decides how much a hit does', text: () => says([
-    ['Damage', 'The attribute of the attacker is weighed against the defence of the target. If they are equal, half of the attack gets through.'],
-    ['Defence', 'Physical defence comes from MASS and DIST. Magic defence comes from DIST and TIME. The lower of the two counts the most, so it pays to raise both.'],
-    ['Luck', `Every hit varies by up to ${pct(LUCK.spread)}, up or down.`],
-    ...g.chars.some(c => c.name === 'Tao') ? [['Primes', 'Tao does double damage on turns with a prime number: 2, 3, 5, 7, 11, 13 and so on. Every turn of his in the battle counts, also when he defends or heals. The turn order shows the number, yellow for a prime. Units for Collaborate are not doubled.']] : [],
-    ['Defend', `Under Tactics, with a single tap. You take ${pct(GUARD)} of the damage until your next turn.`]]) },
-  'HP, MP and items': { about: 'What is kept, and what brings it back', text: () => says([
-    ['Between battles', `HP and MP are kept from one battle to the next. A beaten boss gives everyone back ${pct(REST.hp)} of max HP and MP, also those who have fallen. Otherwise nothing is restored by itself.`],
-    ['MP in battle', `At the start of each of your turns you get ${REGAIN.turn} MP, but only up to ${REGAIN.upTo}. That is enough for most abilities that do damage, but not for healing. Against bosses and minibosses, Strike and Throw also give ${REGAIN.hit} MP each, without that limit.`],
-    ['Items', `${Object.entries(ITEMS).map(([k, t]) => `${k}: ${t.about.toLowerCase().replace(/\b(hp|mp)\b/g, x => x.toUpperCase())}.`).join(' ')} An item takes a normal turn in a battle. Between battles you use them under Party.`],
-    ['When the party falls', 'You start the battle over with the HP, MP, items and meter you came in with.'],
-    ['Fleeing', `Under Tactics. It always works, but gives no XP, tokens or items${fleeCost() ? `, and everyone standing loses ${pct(fleeCost())} of max HP` : ''}.`]]) },
-  'Abilities and effects': { about: 'Two each, and what adds up', text: () => says([
-    ['Abilities', `Each character brings up to ${SLOTS}, or three with ${GEAR.hotel.name}. You choose them under Party, and can buy more in a shop. A new game starts with ${SKILL_START.length}. The shop of every world teaches new ones, and later shops sell them too. The stars show how useful an ability is, from one to three. Equipment has stars in the same way. Every world’s boss gives a piece of equipment with three stars, the first time it is beaten.`],
-    ['Physical and magic', 'Physical abilities use MASS from the front row and DIST from the rear. Magic uses TIME from both. Addition and Average also heal more with more TIME, but the same TIME heals less at a higher level.'],
-    ['Effects do not add up', 'The same effect again starts its turns over, but does not get stronger. If two effects change the same thing, only the stronger one counts. Exponential is different: it doubles each time you use it in a row, and starts over after 400%.'],
-    ['Resonance', 'It hits harder for each ally who has hit the same enemy since the last turn of the one who uses it. Attacks, abilities and units for Collaborate all count, but not the damage from Integral.'],
-    ['Locked abilities', 'A boss may lock abilities for some turns. A padlock shows on the one it has happened to. Attack, items and Collaborate still work.'],
-    ['Forbidden', 'A boss may also forbid what the party used last: physical attacks, magic or Collaborate. Vary what you do. Items, Defend and Move are never forbidden.'],
-    ['Boycott', 'Under a Boycott nobody in the party can help anyone else, with abilities, items or Cover. You can still use them on yourself. Execute any unit with Collaborate and it ends at once.']]) },
-  Collaborate: { about: 'Build a unit of physics together', text: () => says([
-    ['The meter', `Every attack you make and every hit you take adds ${METER.deal}%. At 100% the meter becomes active and shines, and you can use Collaborate until it is empty. Nothing fills it while it is active. It is kept between battles.${g.chars.some(c => c.name === 'Erdős') ? ` Attacks by Erdős and hits he takes add ${METER.deal * PARTY.find(p => p.name === 'Erdős').trait.meter}%.` : ''}`],
-    ['Building a unit', 'Each turn, one character sets the exponent of one quantity: MASS, DIST, TIME or CRNT. Together they make a unit. Force, for example, is MASS · DIST · TIME⁻². The order does not matter. Hold a unit in the list to plan it. It then stays at the top and shows what is still needed, until a unit is executed or you hold it again.'],
-    ['Three choices', 'Collaborate adds a quantity and leaves the rest to others. Collaborate and execute adds one and sets off the unit. Execute collaboration only sets it off. The one who starts can not be the one who sets it off.'],
-    ['Cost', `A unit uses ${METER.cost}% of the meter for every quantity in it, whatever the exponent. It costs no MP.`],
-    ['Who chooses what', 'Momentum, Force, Voltage, Electric field and Absorbed dose do as much damage as the attributes of those who chose the quantities allow. The other units use the average of everyone who takes part.'],
-    ['How long it lasts', `An effect lasts ${COLLAB.turns} turns. The same unit again starts them over.`]]) + `<div class="list">${btn('to-units', 'page:units', `<span>${Object.keys(UNITS).length} units<small>All of them and what they do</small></span>`)}</div>` },
-  Bosses: { about: 'Phases and warnings', text: () => says([
-    ['Three phases', 'A boss changes how it fights at 70% and at 30% HP. Under Known enemies you can read about the phases once you have defeated it.'],
-    ['Minibosses', `One in each world, where the shop opens. It changes once, at 40% HP. The first win gives ${TOKENS.first} times as many tokens. It gives no HP or MP back.`],
-    ['Warnings', 'A sign over the boss, such as “Final blow next”, warns of its most dangerous attack. If a new phase starts before the attack lands, it never comes.'],
-    ['Sent away', 'A boss may send one character away until its next phase. Someone who waits outside the party can take the place meanwhile. In Boss rush nobody can.'],
-    ['Copies', 'A boss may hide among copies of itself. Only one is real, and nobody’s HP shows. A copy is gone after one hit. An attack on all enemies hits every one of them.'],
-    ['Two bosses at once', 'Both have to fall. The one who falls first stays down, and the other takes over the attack of the fallen. Choose whom to face alone.'],
-    ['A boss that learns', 'Attack it with the same attribute twice in a row, MASS, DIST or TIME, and the second attack does half the damage. Collaborate always works.'],
-    ['The token cave', `${DEN.name}, on the timeline, opens after ${WORLDS[0].name}. ${DEN.boss} is always on your level and cannot fall. Attacks on him give tokens: the more damage, the more tokens. The same damage is worth more after each of his turns, but he also hits ${pct(DEN.growth - 1)} harder. Damage from Integral and from units counts too. You keep the tokens if you flee, and that costs nothing there. If everyone falls they are lost.`],
-    ['Pull and Push', `A boss takes one turn from the row you moved it to, and goes back when its next turn begins, or when a new phase starts. The Merger and ${DEN.boss} cannot be moved, nor can a boss whose guards take the attacks. They still take the damage.`],
-    ['Boss rush', `In the sky above the timeline. A boss you have beaten can be fought alone there, on level ${RUSH.lvl}, stronger than before and with an attack of its own. It gives half the tokens. Once every world is cleared you can meet them all in a row, with the same four all the way and one of three rewards between two bosses. If the party falls or flees, you start again from the first. The four who beat them all get a golden frame.`],
-    ['The party of Boss rush', `It has nothing to do with the one in your own game. Everyone is on level ${RUSH.lvl}, and you spend their points and choose who fights and what they carry. It has as many of each ability and piece of equipment as you own, and its own items.`]]) }
+  'Damage and defence': { text: () => says([
+    ['Damage', 'Attribute against defence. If they are equal, half of the attack gets through.'],
+    ['Defence', 'Physical defence comes from MASS and DIST, magic defence from DIST and TIME. The lower of the two counts the most.'],
+    ['Luck', `Every hit varies by up to ${pct(LUCK.spread)}.`],
+    ...g.chars.some(c => c.name === 'Tao') ? [['Primes', 'Tao does double damage on turns with a prime number: 2, 3, 5, 7, 11, 13 and so on. The turn order shows it in yellow. Units for Collaborate are not doubled.']] : [],
+    ['Defend', `You take ${pct(GUARD)} of the damage until your next turn.`]]) },
+  'HP, MP and items': { text: () => says([
+    ['Between battles', `HP and MP are kept. A beaten boss gives everyone ${pct(REST.hp)} back, also the fallen.`],
+    ['MP in battle', `Each of your turns gives ${REGAIN.turn} MP, up to ${REGAIN.upTo}. Against bosses and minibosses, Strike and Throw give ${REGAIN.hit} MP each, without that limit.`],
+    ['Items', `${Object.entries(ITEMS).map(([k, t]) => `${k}: ${t.about.toLowerCase().replace(/\b(hp|mp)\b/g, x => x.toUpperCase())}.`).join(' ')}`],
+    ['When the party falls', 'You start the battle over as you came in.'],
+    ['Fleeing', `Always works, but gives no XP, tokens or items${fleeCost() ? `, and everyone standing loses ${pct(fleeCost())} of max HP` : ''}.`]]) },
+  'Abilities and effects': { text: () => says([
+    ['Abilities', `Up to ${SLOTS} each, or three with ${GEAR.hotel.name}. Shops teach new ones. The stars show how useful something is.`],
+    ['Physical and magic', 'Physical abilities use MASS from the front row and DIST from the rear. Magic uses TIME from both, also for healing. The same TIME heals less at a higher level.'],
+    ['Effects do not add up', 'The same effect again only starts its turns over. If two effects change the same thing, the stronger one counts. Exponential is different: it doubles each time in a row, and starts over after 400%.'],
+    ['Resonance', 'Attacks, abilities and units for Collaborate by allies all count, but not the damage from Integral.'],
+    ['Locked abilities', 'A boss may lock abilities for some turns. Attack, items and Collaborate still work.'],
+    ['Forbidden', 'A boss may forbid what the party used last: physical attacks, magic or Collaborate. Items, Defend and Move always work.'],
+    ['Boycott', 'Nobody can help anyone else, with abilities, items or Cover. Execute any unit and it ends.']]) },
+  Collaborate: { text: () => says([
+    ['The meter', `Every attack you make and every hit you take adds ${METER.deal}%. At 100% you can use Collaborate until the meter is empty. Nothing fills it meanwhile. It is kept between battles.${g.chars.some(c => c.name === 'Erdős') ? ` Attacks by Erdős and hits he takes add ${METER.deal * PARTY.find(p => p.name === 'Erdős').trait.meter}%.` : ''}`],
+    ['Building a unit', 'Each turn, one character sets the exponent of MASS, DIST, TIME or CRNT. Together they make a unit: Force is MASS · DIST · TIME⁻². The order does not matter. Hold a unit in the list to plan it.'],
+    ['Executing', 'This sets off the unit. The one who started can not do it.'],
+    ['Cost', `${METER.cost}% of the meter for every quantity, whatever the exponent. No MP.`],
+    ['Who chooses what', 'Momentum, Force, Voltage, Electric field and Absorbed dose use the attributes of those who chose the quantities. The others use the average of everyone who takes part.'],
+    ['How long it lasts', `${COLLAB.turns} turns. The same unit again starts them over.`]]) + `<div class="list">${btn('to-units', 'page:units', `<span>${Object.keys(UNITS).length} units</span>`)}</div>` },
+  Bosses: { text: () => says([
+    ['Three phases', 'A boss changes at 70% and at 30% HP. Known enemies tells about the phases of those you have beaten.'],
+    ['Minibosses', `Change once, at 40% HP. The first win gives ${TOKENS.first} times as many tokens.`],
+    ['Warnings', 'A sign such as “Final blow next” warns of the most dangerous attack. Reach the next phase first and it never comes.'],
+    ['Sent away', 'A boss may send someone away until its next phase. One who waits can step in, but not in Boss rush.'],
+    ['Copies', 'Only one is real. A copy is gone after one hit, and an attack on all enemies hits every one.'],
+    ['Two bosses at once', 'Both have to fall. The last one takes over the attack of the other.'],
+    ['A boss that learns', 'The same attribute twice in a row, MASS, DIST or TIME, does half the damage. Collaborate always works.'],
+    ['The token cave', `${DEN.boss} is always on your level and cannot fall. Damage gives tokens, more after each of his turns, but he also hits ${pct(DEN.growth - 1)} harder. Flee to keep them. If everyone falls they are lost.`],
+    ['Pull and Push', `A boss takes one turn from its new row, then goes back. The Merger, ${DEN.boss} and a boss behind guards cannot be moved, but take the damage.`],
+    ['Boss rush', `Beaten bosses return on level ${RUSH.lvl}, stronger than before, for half the tokens. Beat every world to meet them all in a row, with the same four and one reward between bosses. Beat them all for golden frames.`],
+    ['The party of Boss rush', `On level ${RUSH.lvl}, with its own points, items and places. It has the abilities and equipment you own.`]]) }
 };
 
 let stop = null, era;
@@ -760,10 +764,10 @@ const stateOf = k => k === 'shop' ? (shopOpen(g, here()) ? 'open' : '') : k < g.
 const chosen = () => stop ?? Math.min(g.worlds[here()], 5);
 function timelineView(news, dead) {
   const P = PLACES, now = eraNow(), w = WORLDS[now], open = now === 'rush' ? anySolo(g) : now === 'den' ? denOpen(g) && !dead : worldOpen(g, now), done = g.worlds[now];
-  const about = now === 'rush' ? ['Boss rush', !anySolo(g) ? `Locked. Something waits up there. Opens when ${WORLDS[0].stages[5].name} is defeated.` : !rushOpen(g) ? `Fight any boss you have beaten, one at a time on level ${RUSH.lvl}, with a party of its own. When all are beaten you can meet every one in a row.` : `Every boss in a row on level ${RUSH.lvl}, or one at a time, with a party of its own. ${g.rushBest ? `Best: ${g.rushBest} of ${RUSH.size}. ` : ''}Golden frames: ${Object.keys(g.gold || {}).length} of ${g.chars.length}.`]
-    : now === 'den' ? [DEN.name, !denOpen(g) ? `Locked. Opens when ${WORLDS[0].stages[5].name} is defeated.` : dead ? 'Everyone in the party has fallen. Use a Catalyst or bring in someone who waits, under Party.' : `Damage gives tokens, more the longer you stay. He cannot fall and gets stronger. Flee in time: if all fall, the tokens are lost.`]
+  const about = now === 'rush' ? ['Boss rush', !anySolo(g) ? `Opens after ${WORLDS[0].stages[5].name}.` : !rushOpen(g) ? `Beaten bosses return on level ${RUSH.lvl}.` : `Every boss returns on level ${RUSH.lvl}. ${g.rushBest ? `Best: ${g.rushBest} of ${RUSH.size}. ` : ''}Golden frames: ${Object.keys(g.gold || {}).length} of ${g.chars.length}.`]
+    : now === 'den' ? [DEN.name, !denOpen(g) ? `Opens after ${WORLDS[0].stages[5].name}.` : dead ? 'Everyone has fallen. Revive or replace someone under Party.' : `Hit him for tokens, more the longer you stay. Flee in time, or lose them all.`]
     : !w ? [`Locked, ${ERAS[now]}`, 'This world comes later.']
-    : [titleOf(now), !open ? `Locked. Opens when ${WORLDS[now - 1].stages[5].name} is defeated.` : `${w.about} ${done > 5 ? 'Cleared.' : `${Math.min(done, 5)} of 5 stages cleared.`}`];
+    : [titleOf(now), !open ? `Opens after ${WORLDS[now - 1].stages[5].name}.` : `${w.about} ${done > 5 ? 'Cleared.' : `${Math.min(done, 5)} of 5 cleared.`}`];
   return `<div class="atlas">${news}<div id="pane" class="view" data-for="timeline" data-y="9999"><div class="art" style="height:${2 * P.size[1]}px"><img src="art/timeline-locked.png" alt=""><img class="glow" src="art/boss-rush.png" alt="">${WORLDS.map((_, i) => worldOpen(g, i) ? `<img src="art/timeline-${i + 1}.png" alt="">` : '').join('')}
     <button id="era-rush" data-act="era:rush" class="pl rush ${now === 'rush' ? 'on' : ''}" style="${at(P.rush)}" aria-label="Boss rush${anySolo(g) ? '' : ', locked'}"></button><span class="when rush" style="top:${2 * P.rushText}px;text-align:center">Boss rush${g.rushBest ? `<br>Best: ${g.rushBest} of ${RUSH.size}` : ''}</span><button id="era-den" data-act="era:den" class="pl den ${denOpen(g) ? 'lit' : ''} ${now === 'den' ? 'on' : ''}" style="left:min(${2 * P.den[0]}px,calc(50% + 50vw - 33px));top:${2 * P.den[1]}px" aria-label="${DEN.name}${denOpen(g) ? '' : ', locked'}">${denOpen(g) ? '' : `<i>${LOCK}</i>`}<span class="when ${denOpen(g) ? '' : 'dim'}">Dementia<br>Don’s Den</span></button>${P.worlds.map(([x, y], i) => {
     const side = P.sides[i] > 0 ? `right:${546 - 2 * x}px;text-align:right` : `left:${2 * x + 26}px`, v = WORLDS[i], free = worldOpen(g, i);
@@ -775,7 +779,7 @@ function atlas(news, dead) {
   if (!g.inside) return timelineView(news, dead);
   const w = WORLDS[here()], P = PLACES, M = P.maps[here()];
   const k = chosen(), s = stateOf(k), shop = k === 'shop', i = w.first + k;
-  const about = shop ? (s ? `Teaches ${w.teaches.join(' and ')}. Sells items and gear too.` : `Opens after ${w.stages[SHOP.after - 1].name}, stage ${SHOP.after}.`) : !s ? 'Locked. Clear the stage before it.' : dead ? 'Everyone in the party has fallen. Use a Catalyst or bring in someone who waits, under Party.' : foes(i) + '.' + (isMini(i) ? ` Miniboss.${timesOf(g, i) > 1 ? ` First win: ${tokensOf(i) * timesOf(g, i)} T${shopOpen(g, here()) ? '' : ' and the shop'}.` : ''}` : '');
+  const about = shop ? (s ? `New abilities: ${w.teaches.join(', ')}.` : `Opens after stage ${SHOP.after}.`) : !s ? 'Locked.' : dead ? 'Everyone has fallen. Revive or replace someone under Party.' : foes(i) + '.' + (isMini(i) ? `${timesOf(g, i) > 1 ? ` First win: ${tokensOf(i) * timesOf(g, i)} T${shopOpen(g, here()) ? '' : ' and the shop'}.` : ''}` : '');
   return `<div class="atlas">${news}<div id="pane" class="view map ${w.scene}" data-for="map" data-y="${came ? M.places[k === 'shop' ? 'shop' : k === 5 ? 'boss' : k + 1][1] * 2 : 9999}"><div class="art" style="height:${2 * P.map[1]}px"><img src="art/${w.scene}.png" alt=""><canvas id="roads" width="${P.map[0]}" height="${P.map[1]}"></canvas>${[0, 1, 2, 3, 4, 5, 'shop'].map(x => {
     const t = stateOf(x), key = x === 5 ? 'boss' : x === 'shop' ? x : x + 1, label = x === 'shop' ? 'Shop' : w.stages[x].name;
     return `<button id="at-${x}" data-act="at:${x}" class="pl ${t} ${key} ${x === k ? 'on' : ''}" style="${at(M.places[key])}" aria-label="${label}${t ? '' : ', locked'}"><i>${!t ? LOCK : x === 5 ? 'Boss' : x === 'shop' ? 'Shop' : key}</i></button>`;
@@ -795,9 +799,9 @@ const waresOf = tab => { if (tab === 'Items') return Object.keys(ITEMS); const o
 function storeView() {
   const of = STORE[store], tiles = waresOf(store).map(x => {
     const price = priceOf(g, of, x), full = isFull(g, of, x, here()), name = GEAR[x]?.name || x;
-    return `<button id="ware-${x.replace(' ', '')}" class="btn tile ${x === ware ? 'on' : ''} ${full ? 'off' : ''}" data-act="ware:${x}" aria-pressed="${x === ware}">${of === 'skills' ? useIcon(useOf(ABILITIES[x])) : ''}<span><em>${name}</em>${of === 'gear' ? `<small>${effectOf(GEAR[x])}${isNew(here(), x) ? '<b class="new">New</b>' : ''}</small>` : ''}<small>${of === 'items' ? '' : stars(x)}${full ? of === 'items' ? 'You have the most' : 'Sold' : `<b class="${g.tokens < price ? 'down' : 'up'}">${price} T</b>`}</small></span>${of === 'items' ? `<i>×${g.items[x]}</i>` : `<i class="side"><small aria-label="${leftOf(g, of, x, here())} left in the shop">(${leftOf(g, of, x, here())})</small>${of === 'skills' && !g.skills[x] ? '<b class="new">New</b>' : faces(x, of, 1)}</i>`}</button>`;
+    return `<button id="ware-${x.replace(' ', '')}" class="btn tile ${x === ware ? 'on' : ''} ${full ? 'off' : ''}" data-act="ware:${x}" aria-pressed="${x === ware}">${of === 'skills' ? useIcon(useOf(ABILITIES[x])) : ''}<span><em>${name}</em>${of === 'gear' ? `<small>${effectOf(GEAR[x])}${isNew(here(), x) ? '<b class="new">New</b>' : ''}</small>` : ''}<small>${of === 'items' ? '' : stars(x)}${full ? of === 'items' ? 'Full' : 'Sold' : `<b class="${g.tokens < price ? 'down' : 'up'}">${price} T</b>`}</small></span>${of === 'items' ? `<i>×${g.items[x]}</i>` : `<i class="side"><small aria-label="${leftOf(g, of, x, here())} left in the shop">(${leftOf(g, of, x, here())})</small>${of === 'skills' && !g.skills[x] ? '<b class="new">New</b>' : faces(x, of, 1)}</i>`}</button>`;
   }).join('');
-  let tell = '<p>Tap a thing to read about it.</p>';
+  let tell = '';
   if (ware) {
     const t = ITEMS[ware] || GEAR[ware] || ABILITIES[ware], n = g[of][ware], who = of === 'items' ? '' : wearers(g, ware, of).map(nameNow).join(', ');
     const about = of === 'gear' ? t.about || effectOf(t) : t.short || t.about;
@@ -811,8 +815,8 @@ const rushFoe = () => g.rush.on ? rushNext(g) : RUSH.first + (chosenBoss() === '
 const listed = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0];
 function rushNews(n) {
   const name = nameOf(n.index);
-  if (n.type === 'win') return `<b>${n.all ? 'Every boss defeated' : name + ' defeated'}.</b> You get ${n.tokens} tokens.${n.all ? `${n.prize ? ` <b>You win the ${GEAR[RUSH.prize].name}!</b> ${GEAR[RUSH.prize].about.split('. ')[0]}. Your own game has it too.` : ''}${n.fresh?.length ? ` <b>${listed(n.fresh)} ${n.fresh.length > 1 ? 'get' : 'gets'} a golden frame.</b>` : ''}` : ''} `;
-  return `<b>${n.type === 'flee' ? 'You fled' : 'The party has fallen'}${n.alone ? ` against ${name}` : ''}.</b> ${n.alone ? 'Change the party, or try again as it is.' : `You beat ${n.step} of ${RUSH.size}. The next attempt starts from the first boss.`}`;
+  if (n.type === 'win') return `<b>${n.all ? 'Every boss defeated' : name + ' defeated'}.</b> +${n.tokens} tokens.${n.all ? `${n.prize ? ` <b>You win ${GEAR[RUSH.prize].name}!</b>` : ''}${n.fresh?.length ? ` <b>${listed(n.fresh)} ${n.fresh.length > 1 ? 'get' : 'gets'} a golden frame.</b>` : ''}` : ''} `;
+  return `<b>${n.type === 'flee' ? 'You fled' : 'The party has fallen'}${n.alone ? ` against ${name}` : ''}.</b> ${n.alone ? '' : `You beat ${n.step} of ${RUSH.size}.`}`;
 }
 const bossOf = k => BATTLES[RUSH.first + k].find(x => ENEMIES[x]?.boss);
 function rushHome() {
@@ -820,9 +824,9 @@ function rushHome() {
   const kings = Array.from({ length: RUSH.size }, (_, k) => { const may = soloOpen(g, k), label = may ? rushTitle(k) : WORLDS[k]?.name || 'The last one'; return `<button id="boss-${k}" class="btn ${k === now ? 'on' : ''} ${may ? '' : 'shut'}" data-act="boss:${k}" aria-pressed="${k === now}" aria-label="${label}${may ? '' : ', locked'}">${faceOf({ type: bossOf(k) })}<span>${label}</span>${may ? '' : LOCK}</button>`; }).join('');
   const all = `<button id="boss-all" class="btn row ${now === 'all' ? 'on' : ''} ${rushOpen(g) ? '' : 'shut'}" data-act="boss:all" aria-pressed="${now === 'all'}">${rushOpen(g) ? '' : LOCK}<b>All in a row</b><small>${rushOpen(g) ? `Best: ${real().rushBest || 0} of ${RUSH.size}` : `${WORLDS.filter((_, k) => soloOpen(g, k)).length} of ${WORLDS.length} beaten`}</small></button>`;
   const text = g.news ? rushNews(g.news) : now === 'all'
-    ? !rushOpen(g) ? 'Locked. Opens when the boss of every world has fallen.' : `Every boss on level ${RUSH.lvl}, one after the other. The same four fight all the way, and between two bosses you choose one of three rewards. Full tokens for each boss, and a golden frame for the four who beat them all.`
-    : !soloOpen(g, now) ? WORLDS[now] ? `Locked. Opens when you have beaten the boss of ${WORLDS[now].name}.` : 'Locked. Opens when the boss of every world has fallen.'
-    : `<b>${rushTitle(now)}</b> alone, on level ${RUSH.lvl}. ${extra(bossOf(now))}${extra(bossOf(now)) ? '. ' : ''}A win gives ${soloPay(now)} tokens.`.replaceAll('..', '.');
+    ? !rushOpen(g) ? 'Beat the boss of every world first.' : `Every boss, level ${RUSH.lvl}, with the same four all the way. One reward between bosses. Beat them all for golden frames.`
+    : !soloOpen(g, now) ? WORLDS[now] ? `Beat the boss of ${WORLDS[now].name} first.` : 'Beat the boss of every world first.'
+    : `<b>${rushTitle(now)}</b>, level ${RUSH.lvl}. A win gives ${soloPay(now)} tokens.`;
   return `<section class="win pad rush"><div class="tri foes">${kings}${all}</div><div class="said" aria-live="polite"><p>${text}</p></div><button id="rush-party" class="btn mine" data-act="tab:Party"><span>Boss rush party<small${left ? ' class="sun"' : ''}>${left ? `${count(left)} left` : `Level ${RUSH.lvl}`}</small></span><span>${l.map(c => faceOf(c)).join('')}</span></button></section>`;
 }
 function rushView() {
@@ -831,28 +835,40 @@ function rushView() {
   const kings = Array.from({ length: RUSH.size }, (_, k) => `<div class="${k < step ? 'beaten' : k === step ? 'now' : ''}" role="img" aria-label="${rushTitle(k)}, ${k < step ? 'beaten' : k === step ? 'next' : 'waits'}">${faceOf({ type: bossOf(k) })}<span>${rushTitle(k)}</span></div>`).join('');
   const stats = l.map(c => { const u = asUnit(c); return `<div><b class="n${c.name.length > 8 ? ' long' : ''}">${c.name}</b><span>HP <em style="width:9ch">${u.hp}/${u.maxHp}</em>${bar(u.hp, u.maxHp)}</span><span>MP <em style="width:5ch">${u.mp}/${u.maxMp}</em>${bar(u.mp, u.maxMp, 'mp')}</span></div>`; }).join('');
   const bag = Object.entries(g.items).map(([k, n]) => `${n} ${k}`).join(', ');
-  const text = due ? `${g.news ? rushNews(g.news) : ''}Choose one reward for the party.` : `The reward has been given. You may change abilities, equipment and formation under Party. Items left: ${bag}.`;
+  const text = due ? `${g.news ? rushNews(g.news) : ''}Choose one reward.` : `Items: ${bag}.`;
   const rewards = `<div class="tri">${Object.entries(RESTS).map(([k, t]) => btn('rest-' + k, 'rest:' + k, t.name, t.about, !canRest(g, k), choice === k ? 'on' : '')).join('')}</div>`;
-  return `<section class="win pad rush"><div class="tri foes run">${kings}</div><p>${text}</p><div class="stats">${stats}</div>${due ? `<p>Between two bosses</p>${rewards}` : ''}</section>`;
+  return `<section class="win pad rush"><div class="tri foes run">${kings}</div><p>${text}</p><div class="stats">${stats}</div>${due ? `${rewards}` : ''}</section>`;
 }
 function pausedView() {
   const name = nameOf(rushNext(paused)), four = `<div class="bench four">${team(paused).sort((p, q) => p.lane - q.lane).map(c => `<span class="u">${faceOf(c)}<b>${c.name}</b></span>`).join('')}</div>`;
-  return `<section class="win pad rush"><h2>${solo(paused) ? 'You left a battle' : 'You left an attempt'}</h2><p>${solo(paused) ? `It is against ${name} alone.` : `It is at ${name}, boss ${paused.rush.step + 1} of ${RUSH.size}.`} Drop it to change the points of the party or choose another boss.</p>${four}<div class="list">${btn('rush-new', 'rushnew', sure ? 'Tap again to drop it' : solo(paused) ? 'Drop this battle' : 'Drop this attempt')}</div></section>`;
+  return `<section class="win pad rush"><h2>${solo(paused) ? 'Unfinished battle' : 'Unfinished attempt'}</h2><p>${name}${solo(paused) ? '' : `, boss ${paused.rush.step + 1} of ${RUSH.size}`}</p>${four}<div class="list">${btn('rush-new', 'rushnew', sure ? 'Tap again to drop it' : solo(paused) ? 'Drop this battle' : 'Drop this attempt')}</div></section>`;
 }
 function rushFoot() {
   const { on, due } = g.rush, choose = due && Object.keys(RESTS).some(k => canRest(g, k)), dead = team(g).every(c => c.hp <= 0), now = !on && chosenBoss();
   return `<div class="foot">${btn('rush-back', 'rushend', 'Back', on ? 'Go on later' : '')}${choose ? btn('rush-take', 'take', 'Take reward', choice ? RESTS[choice].name : 'Choose one', !choice, 'go') : on ? btn('rush-go', 'rushgo', 'Fight', nameOf(rushNext(g)), dead, 'go') : btn('rush-go', 'rushgo', now === 'all' ? 'Start' : 'Fight', now === 'all' ? 'All in a row' : mayFight(now) ? rushTitle(now) : 'Locked', !mayFight(now), 'go')}</div>`;
 }
-const tale = i => BATTLES[i].map(k => ENEMIES[k]?.tale).find(Boolean) || '';
 const titleOf = i => WORLDS[i].name + (/\d/.test(WORLDS[i].year) ? ', ' + WORLDS[i].year : '');
 
+function newsView(n, up) {
+  const box = (h, body, spend) => `<section class="news" role="status"><h2>${h}</h2>${body}<div class="r">${btn('n-close', 'close', 'Close')}${spend ? btn('n-party', 'tab:Party', 'Spend points') : ''}</div></section>`;
+  if (n.den) return box(n.type === 'lost' ? 'The party has fallen' : 'You got away', `<p>${n.type === 'lost' ? n.loot ? `${n.loot} tokens lost.` : 'Nothing lost.' : n.loot ? `+${n.loot} tokens` : 'No tokens.'}</p>`);
+  if (n.type !== 'win') return box(`You fled from ${g.test ? 'the boss' : nameOf(n.index)}`, fleeCost() && !g.test ? `<p>−${pct(fleeCost())} HP</p>` : '');
+  const sum = (label, v, more = '') => `<div><span>${label}</span><b class="n">${v}</b><small>${more}</small></div>`, part = (h, html) => html && `<div><h3>${h}</h3><div class="loot">${html}</div></div>`;
+  const things = l => { const t = Object.entries(l || {}).map(([k, v]) => `<span>${k} ×${v}</span>`).join(''); return t && `<div class="three">${t}</div>`; };
+  const gift = (n.gift || []).map(id => btn('n-' + id, 'gift:' + id, `<span>${GEAR[id].name}</span>${stars(id)}`)).join('');
+  const joined = (n.joined || []).map(x => btn('n-' + x, 'joined:' + x, `${faceOf({ name: x })}<span>${x}</span>`)).join('');
+  const opens = [n.shop && 'Shop', n.opens, n.rush ? 'Boss rush, all in a row' : n.alone && 'Boss rush'].filter(Boolean).map(x => `<span>${x}</span>`).join('');
+  return box(`${g.test ? 'Boss' : isMini(n.index) ? BATTLES[n.index][1] : nameOf(n.index)} ${g.test || isBoss(n.index) || isMini(n.index) ? 'defeated' : 'cleared'}`,
+    `<div class="sums">${n.xp ? sum('XP', '+' + n.xp, n.up ? 'Level up!' : '') : ''}${n.tokens ? sum('Tokens', '+' + n.tokens) : ''}${n.rested ? sum('HP and MP', '+' + pct(REST.hp)) : ''}</div>${part('Loot', gift + things(n.found))}${part('Returned', things(n.back))}<div class="new2">${part('Joins you', joined)}${part('Now open', opens)}</div>`, up && !g.test);
+}
+function openNote(a, x) {
+  const t = a === 'gift' && GEAR[x];
+  info.innerHTML = `<div class="top"><span>${t ? '' : faceOf({ name: x })}<b class="n" id="info-name">${t ? t.name : x}</b></span>${t ? stars(x) : ''}</div><div class="body"><p>${t ? t.about : aboutOf({ name: x })}.</p></div><footer><button id="info-back" class="btn">Back</button></footer>`;
+  info.classList.add('note'); info.showModal();
+}
 function campView() {
   const tab = ['Party', 'Library'].includes(g.tab) ? g.tab : 'Battles', apart = g.test || g.rush, fixed = g.rush?.on, n = g.news, up = team(g).some(c => c.pts);
-  const list = l => l && Object.entries(l).map(([k, v]) => `${k} ×${v}`).join(', '), found = list(n?.found), back = list(n?.back);
-  const news = !n || g.rush ? '' : g.test ? `<section class="news" role="status"><h2>${n.type === 'win' ? 'Boss defeated' : 'You fled the boss'}</h2><p>${n.type === 'win' ? `In the real game everyone would gain ${n.xp} XP. ` : ''}The party is back as it was before the battle.</p></section>` : n.type === 'win'
-    ? `<section class="news" role="status"><h2>${isMini(n.index) ? BATTLES[n.index][1] : nameOf(n.index)} ${isBoss(n.index) || isMini(n.index) ? 'defeated' : 'cleared'}</h2><p>${n.xp ? `Everyone gains ${n.xp} XP. ` : ''}${n.tokens ? `You get ${n.tokens} tokens${n.times > 1 ? ' for the first win' : ''}. ` : ''}${back ? `You get back ${back}. ` : ''}${found ? `Found ${found}.` : 'No items found.'}${n.shop ? ` <b>The shop is open and teaches ${WORLDS[worldOf(n.index)].teaches.join(' and ')}.</b>` : ''}${n.up ? ' <b>Level up!</b>' : ''}${n.rested ? ` Everyone gets back ${pct(REST.hp)} of max HP and MP.` : ''}${(n.gift || []).map(id => ` <b>You win ${GEAR[id].name}!</b> ${GEAR[id].about}. Wear it under Party.`).join('')}${(n.joined || []).map(x => ` <b>${x} joins you!</b> ${aboutOf({ name: x })}. Choose who fights under Party.`).join('')}${n.opens ? ` <b>${n.opens} is open on the timeline.</b>` : ''}${n.rush ? ' <b>In Boss rush, in the sky above the timeline, you can now meet every boss in a row.</b>' : n.alone ? ` <b>Boss rush is open in the sky above the timeline.</b> There you can fight a boss you have beaten again, on level ${RUSH.lvl}.` : ''}</p>${(isBoss(n.index) || isMini(n.index)) && tale(n.index) ? `<p>${tale(n.index)}</p>` : ''}<div class="r">${btn('n-close', 'close', 'Close')}${up ? btn('n-party', 'tab:Party', 'Spend points') : ''}</div></section>`
-    : n.den ? `<section class="news" role="status"><h2>${n.type === 'lost' ? 'The party fell in the den' : 'You got away'}</h2><p>${n.type === 'lost' ? `${n.loot ? `The ${n.loot} tokens you had collected are gone. ` : ''}Everything else is as when you came in.` : n.loot ? `You get ${n.loot} tokens.` : 'No tokens this time. Attack him to collect some.'}</p><div class="r">${btn('n-close', 'close', 'Close')}</div></section>`
-    : `<section class="news" role="status"><h2>You fled from ${nameOf(n.index)}</h2><p>No XP, tokens or items${fleeCost() ? `, and everyone standing lost ${pct(fleeCost())} of max HP` : ''}.</p><div class="r">${btn('n-close', 'close', 'Close')}</div></section>`;
+  const news = !n || g.rush ? '' : newsView(n, up);
   const cardOf = (c, i) => {
     const u = asUnit(c), full = fullAttrs(c);
     return `<section class="c win pad"><div class="top"><span>${faceOf(c)}<b class="n">${c.name}</b> <small>Level ${c.lvl}, ${c.out ? 'waiting' : rowName(c.row) + ' row'}</small></span>${btn('form-' + i, 'form:1', fixed ? 'Formation' : c.out ? 'Put in party' : 'Change party')}</div>
@@ -886,23 +902,23 @@ function campView() {
         return cardOf(g.chars[who], who);
       }
       const items = Object.keys(ITEMS).map(k => btn('ci-' + k, 'citem:' + k, `${k} ${g.items[k]}`, gives(k), g.test || !g.items[k] || !g.chars.some(c => canUse(k, asUnit(c))), campItem === k ? 'on' : '')).join('');
-      return `<section class="win pad"><div class="items">${items}</div><p class="tip">${campItem ? ITEMS[campItem].about + '. Tap who gets it.' : g.test ? 'Items are used in the battle here. Tap a character to change them.' : g.rush ? fixed ? 'Items for Boss rush only. Tap a character to change abilities and equipment.' : 'For Boss rush only. Tap a character to spend points and equip them.' : 'Tap a character to change them. The next battle locks spent points.'}</p>${meter()}${rows}${fixed ? '<p class="tip">The same four fight all the way.</p>' : `<p class="wait">Waiting.${apart ? '' : ' They get the same XP.'}</p><div class="bench ${benchOf(g)}">${sorted(true).map(tileOf).join('')}${shapes(g)}</div>`}</section>`;
+      return `<section class="win pad"><div class="items">${items}</div>${meter()}${rows}${fixed ? '' : `<div class="bench apart ${benchOf(g)}">${sorted(true).map(tileOf).join('')}${shapes(g)}</div>`}</section>`;
     },
-    Library: () => !page ? `<section class="win pad"><div class="list">${btn('music', 'music', `<span>Music<small>Plays in the worlds and in battles</small></span><span class="flip">${Music.off ? 'Off' : 'On'}<i></i></span>`).replace('<button', `<button role="switch" aria-checked="${!Music.off}"`)}${Object.entries({ guide: 'What everything in a battle means', known: `${Object.keys(g.known).length} defeated so far`, units: `All ${Object.keys(UNITS).length} and what they do`, move: 'Copy it to another phone or computer', reset: 'Erase everything and begin again' }).map(([k, about]) => btn('page-' + k, 'page:' + k, `<span>${pages[k]}<small>${about}</small></span>`, '', apart && !['guide', 'known', 'units'].includes(k))).join('')}</div></section>` : {
-      guide: () => foe ? `<section class="win pad guide">${GUIDE[foe].text()}</section>` : `<section class="win pad"><div class="list">${Object.entries(GUIDE).map(([k, t]) => btn('foe-' + k.replace(/\W/g, ''), 'foe:' + k, `<span>${k}<small>${t.about}</small></span>`)).join('')}</div></section>`,
+    Library: () => !page ? `<section class="win pad"><div class="list">${btn('music', 'music', `<span>Music</span><span class="flip">${Music.off ? 'Off' : 'On'}<i></i></span>`).replace('<button', `<button role="switch" aria-checked="${!Music.off}"`)}${Object.entries({ guide: '', known: `${Object.keys(g.known).length} defeated`, units: '', move: 'To another phone or computer', reset: '' }).map(([k, about]) => btn('page-' + k, 'page:' + k, `<span>${pages[k]}${about && `<small>${about}</small>`}</span>`, '', apart && !['guide', 'known', 'units'].includes(k))).join('')}</div></section>` : {
+      guide: () => foe ? `<section class="win pad guide">${GUIDE[foe].text()}</section>` : `<section class="win pad"><div class="list">${Object.entries(GUIDE).map(([k, t]) => btn('foe-' + k.replace(/\W/g, ''), 'foe:' + k, `<span>${k}</span>`)).join('')}</div></section>`,
       known: () => foe ? foeView(foe) : known,
       units: () => `<section class="win pad"><ul class="units">${units}</ul></section>`,
       
       move: moveView,
-      reset: () => `<section class="win pad"><p>This erases the party, its levels and items, and every stage you have cleared. It cannot be undone.</p><div class="list">${btn('reset', 'reset', sure ? 'Tap again to erase everything' : 'Start over from the beginning')}</div></section>`
+      reset: () => `<section class="win pad"><p>This erases your whole game. It cannot be undone.</p><div class="list">${btn('reset', 'reset', sure ? 'Tap again to erase everything' : 'Start over from the beginning')}</div></section>`
     }[page]()
   };
   const pages = { guide: 'How battles work', known: 'Known enemies', units: 'Units for Collaborate', move: 'Move your game', reset: 'Start over' }, open = tab === 'Library' && page;
   const pts = left(team(g));
-  const nav = Object.keys(views).map(k => `<button id="tab-${k}" class="btn" data-act="tab:${k}" ${k === tab ? 'aria-current="page"' : ''}>${k}${k === 'Party' && pts ? `<i aria-label="${pts} points left">${pts}</i>` : ''}</button>`).join('');
+  const nav = Object.keys(views).map(k => `<button id="tab-${k}" class="btn" data-act="tab:${k}" ${k === tab ? 'aria-current="page"' : ''}>${k}${k === 'Party' && pts && !g.rush ? `<i aria-label="${pts} points left">${pts}</i>` : ''}</button>`).join('');
   const all = [...sorted(false), ...fixed ? [] : sorted(true)], after = all[(all.findIndex(x => x.i === who) + 1) % all.length];
   const halted = tab === 'Battles' && !apart && paused, shop = tab === 'Battles' && !apart && store, buys = shop && ware;
-  const foot = halted ? `<div class="foot">${btn('rush-back', 'unpause', 'Back')}${btn('rush-on', 'rushon', 'Continue', nameOf(rushNext(paused)), false, 'go')}</div>` : g.rush && tab === 'Battles' ? rushFoot() : shop ? `<div class="foot">${btn('store-back', 'store:', 'Back')}${btn('store-buy', 'buy', !buys ? 'Buy' : isFull(g, STORE[store], ware, here()) ? STORE[store] === 'items' ? 'You have the most' : 'Sold out' : `Buy for ${priceOf(g, STORE[store], ware)} T`, '', !buys || !canBuy(g, STORE[store], ware, here()), 'go')}</div>` : open ? `<div class="foot">${foe ? btn('foe-back', 'foe:', 'Back') : btn('page-back', 'page:', 'Back')}</div>` : tab !== 'Party' ? '' : `<div class="foot">${who === null && !form ? g.rush ? btn('party-back', 'tab:Battles', 'Back') + btn('party-form', 'form:1', fixed ? 'Formation' : 'Change party', fixed ? 'Where they stand' : 'Who fights', '', 'go') : btn('party-form', 'form:1', 'Change party', 'Who fights and where they stand', '', 'go wide') : form ? btn('form-back', 'form:', 'Back') : btn('who-back', 'who:', 'Back') + btn('who-next', 'who:' + after.i, 'Next: ' + after.c.name)}</div>`;
+  const foot = halted ? `<div class="foot">${btn('rush-back', 'unpause', 'Back')}${btn('rush-on', 'rushon', 'Continue', nameOf(rushNext(paused)), false, 'go')}</div>` : g.rush && tab === 'Battles' ? rushFoot() : shop ? `<div class="foot">${btn('store-back', 'store:', 'Back')}${btn('store-buy', 'buy', !buys ? 'Buy' : isFull(g, STORE[store], ware, here()) ? STORE[store] === 'items' ? 'Full' : 'Sold out' : `Buy for ${priceOf(g, STORE[store], ware)} T`, '', !buys || !canBuy(g, STORE[store], ware, here()), 'go')}</div>` : open ? `<div class="foot">${foe ? btn('foe-back', 'foe:', 'Back') : btn('page-back', 'page:', 'Back')}</div>` : tab !== 'Party' ? '' : `<div class="foot">${who === null && !form ? g.rush ? btn('party-back', 'tab:Battles', 'Back') + btn('party-form', 'form:1', fixed ? 'Formation' : 'Change party', '', '', 'go') : btn('party-form', 'form:1', 'Change party', '', '', 'go wide') : form ? btn('form-back', 'form:', 'Back') : btn('who-back', 'who:', 'Back') + btn('who-next', 'who:' + after.i, 'Next: ' + after.c.name)}</div>`;
   return `<div class="camp"><h1>${apart || tab === 'Library' || form ? '' : `<span class="tok" aria-label="${g.tokens} tokens">${g.tokens} T</span>`}${shop ? 'Shop' : tab === 'Battles' ? (g.rush || halted ? 'Boss rush' : g.test ? 'Boss test' : g.inside ? titleOf(here()) : 'Timeline') : form ? fixed ? 'Formation' : 'Change party' : open ? foe ? foe : pages[open] : tab}${form ? !fixed ? '' : ` <small>${g.rush ? nameOf(rushNext(g)) : g.test ? 'Boss' : nameOf(next)}</small>` : apart && tab !== 'Battles' ? ` <small>Boss ${g.rush ? 'rush' : 'test'}</small>` : ''}</h1>${tab === 'Battles' && !apart && !shop && !halted ? views[tab]() : `<div id="pane" class="pane ${tab === 'Battles' && !shop ? '' : 'fill'}" data-for="${[tab, shop, !!halted, who, form, page, foe, kindNow()]}">${views[tab]()}</div>`}${foot}<nav class="tabs" aria-label="Camp">${nav}</nav></div>`;
 }
 
@@ -920,10 +936,10 @@ async function readCode(text) {
   if (!ok(d.g, false) || d.rush && !ok(d.rush, true)) throw Error('Not a game');
   return d;
 }
-const moveView = () => `<section class="win pad move"><p>Your game is saved in this browser only. To go on in another one, copy the code here and paste it there. The game stays here too.</p>
+const moveView = () => `<section class="win pad move"><p>Copy this code and paste it in the other browser.</p>
     <textarea id="mv-code" readonly rows="3" aria-label="The code of your game">${moving.code}</textarea>
     <div class="list">${btn('mv-copy', 'mvcopy', 'Copy the code', '', !moving.code)}</div>
-    <p>To bring a game here, paste its code. It replaces the game in this browser.</p>
+    <p>A pasted code replaces the game here.</p>
     <textarea id="mv-text" rows="3" placeholder="Paste a code here" aria-label="Paste a code here" autocomplete="off" autocapitalize="off" spellcheck="false">${moving.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea>
     <div class="list">${btn('mv-load', 'mvload', sure ? 'Tap again to replace the game here' : 'Load the game')}</div>
     <p class="say" role="status">${moving.say}</p></section>`;
@@ -996,7 +1012,7 @@ const later = (f, ms) => { clearTimeout(timer); timer = setTimeout(() => { if (i
 function openInfo(id) {
   const b = held || g.battle, u = b && unit(b, id);
   if (!u || info.open || (u.side === 'enemy' && u.hp <= 0)) return;
-  info.innerHTML = infoView(u); info.showModal();
+  info.classList.remove('note'); info.innerHTML = infoView(u); info.showModal();
 }
 info.addEventListener('close', () => { const f = due; due = null; f?.(); });
 info.addEventListener('click', e => {
@@ -1214,6 +1230,7 @@ app.addEventListener('click', e => {
   if (a === 'retry') { show = []; retry(g); return flow(); }
   if (a === 'fight') { form = false; campItem = who = slot = place = sel = sub = null; show = []; g.tab = 'Battles'; stop = null; came = true; startBattle(g, +x); return flow(); }
   if (a === 'close') g.news = null;
+  if (a === 'gift' || a === 'joined') return openNote(a, x);
   if (a === 'music') Music.off = !Music.off;
   if (a === 'at' || a === 'era') {
     const go = document.getElementById('at-go'), again = x === String(a === 'at' ? chosen() : eraNow());

@@ -389,7 +389,7 @@ const BATTLES = [
 const L = 'Legionary', A = 'Augur', V = 'Velite', RI = 'Rioter', Z = 'Zealot', S = 'Stone Thrower', G = 'Palace Guard', C = 'Court Astrologer', D = 'Desert Rider', SG = 'Swiss Guard', Q = 'Inquisitor', N = 'Informer', NG = 'National Guard', PA = 'Public Accuser', SC = 'Sans-culotte', BS = 'Brownshirt', PR = 'Propagandist', ST = 'Student Agitator', PG = 'Prison Guard', IN = 'Interrogator', SA = 'Secret Agent', BO = 'Baton Officer', MC = 'Military Censor', GT = 'Gas Trooper', RO = 'Security Robot', CB = 'Chatbot', DR = 'Drone';
 const COMMON = ['flywheel', 'radio', 'chronometer', 'silver', 'apron', 'supercap'];
 const WORLDS = [
-  { name: 'Syracuse', scene: 'syracuse', year: '212 BC', about: 'Ancient Greece. Party level 1–3.', sells: [...COMMON], teaches: ['Collab strike', 'Limit'], stages: [
+  { name: 'Syracuse', scene: 'syracuse', year: '212 BC', about: 'Ancient Greece. Level 1–3.', sells: [...COMMON], teaches: ['Collab strike', 'Limit'], stages: [
     { name: 'Harbour', lvl: 1, foes: [V, L, V, A, A] },
     { name: 'City Wall', lvl: 1, foes: [V, L, V], then: [L, V, A] },
     { name: 'Agora', lvl: 2, foes: ['The Quaestor'] },
@@ -397,7 +397,7 @@ const WORLDS = [
     { name: 'Archimedes’ Street', lvl: 3, foes: [L, V, A], then: [L, L, A] },
     { name: 'Archimedes’ Slayer', lvl: 3, foes: ['Archimedes’ Slayer'] }
   ] },
-  { name: 'Alexandria', scene: 'alexandria', year: '415', about: 'Roman Egypt. Party level 4–6.', sells: ['dynamo', 'superconductor', ...COMMON], teaches: ['Double hit', 'Summation'], stages: [
+  { name: 'Alexandria', scene: 'alexandria', year: '415', about: 'Roman Egypt. Level 4–6.', sells: ['dynamo', 'superconductor', ...COMMON], teaches: ['Double hit', 'Summation'], stages: [
     { name: 'Lighthouse', lvl: 4, foes: [S, RI, S, Z, Z] },
     { name: 'Market', lvl: 4, foes: [S, RI, S], then: [RI, S, Z] },
     { name: 'Lecture Hall', lvl: 5, foes: ['Hierax'] },
@@ -405,7 +405,7 @@ const WORLDS = [
     { name: 'Kaisarion', lvl: 6, foes: [RI, S, Z], then: [RI, RI, Z] },
     { name: 'Peter the Lector', lvl: 6, foes: [RI, 'Peter the Lector', RI] }
   ] },
-  { name: 'Cairo', scene: 'cairo', year: '1011', about: 'Egypt under the caliphs. Party level 7–9.', sells: ['lens', 'mirror', ...COMMON], teaches: ['Square root', 'Substitution'], stages: [
+  { name: 'Cairo', scene: 'cairo', year: '1011', about: 'Egypt under the caliphs. Level 7–9.', sells: ['lens', 'mirror', ...COMMON], teaches: ['Square root', 'Substitution'], stages: [
     { name: 'Nile Bank', lvl: 7, foes: [D, G, D, C, C] },
     { name: 'Old Dam', lvl: 7, foes: [D, G, D], then: [G, D, C] },
     { name: 'Bazaar', lvl: 8, foes: ['The Market Inspector'] },
@@ -413,7 +413,7 @@ const WORLDS = [
     { name: 'Locked House', lvl: 9, foes: [G, D, C], then: [G, G, C] },
     { name: 'Alhazen’s Warden', lvl: 9, foes: ['Alhazen’s Warden'] }
   ] },
-  { name: 'Rome', scene: 'rome', year: '1633', about: 'The trial of Galilei. Party level 10–12.', sells: ['compass', 'thermoscope', ...COMMON], teaches: ['Average'], stages: [
+  { name: 'Rome', scene: 'rome', year: '1633', about: 'The trial of Galilei. Level 10–12.', sells: ['compass', 'thermoscope', ...COMMON], teaches: ['Average'], stages: [
     { name: 'City Gate', lvl: 10, foes: [N, SG, N, Q, Q] },
     { name: 'Printing House', lvl: 10, foes: [N, SG, N], then: [SG, N, Q] },
     { name: 'Archive', lvl: 11, foes: ['Melchior Inchofer'] },
@@ -421,7 +421,7 @@ const WORLDS = [
     { name: 'Tribunal', lvl: 12, foes: [SG, N, Q], then: [SG, SG, Q] },
     { name: 'Pope Urban VIII', lvl: 12, foes: ['Pope Urban VIII'] }
   ] },
-  { name: 'Paris', scene: 'paris', year: '1794', about: 'The Reign of Terror. Party level 13–15.', sells: ['flask', 'balance', ...COMMON], teaches: ['Derivative', 'Angular momentum'], stages: [
+  { name: 'Paris', scene: 'paris', year: '1794', about: 'The Reign of Terror. Level 13–15.', sells: ['flask', 'balance', ...COMMON], teaches: ['Derivative', 'Angular momentum'], stages: [
     { name: 'Barricade', lvl: 13, foes: [SC, NG, SC, PA, PA] },
     { name: 'Laboratory', lvl: 13, foes: [SC, NG, SC], then: [NG, SC, PA] },
     { name: 'Hiding Place', lvl: 14, foes: ['The Innkeeper'] },
@@ -429,7 +429,7 @@ const WORLDS = [
     { name: 'Place de la Révolution', lvl: 15, foes: [NG, SC, PA], then: [NG, NG, PA] },
     { name: 'Judge Coffinhal', lvl: 15, foes: ['Judge Coffinhal'] }
   ] },
-  { name: 'Göttingen', scene: 'gottingen', year: '1933', about: 'The scientists are driven out. Party level 16–18.', sells: ['geiger', 'hotel', ...COMMON], teaches: ['Integral', 'Induction'], stages: [
+  { name: 'Göttingen', scene: 'gottingen', year: '1933', about: 'The scientists are driven out. Level 16–18.', sells: ['geiger', 'hotel', ...COMMON], teaches: ['Integral', 'Induction'], stages: [
     { name: 'Railway Station', lvl: 16, foes: [ST, BS, ST, PR, PR] },
     { name: 'Town Hall Square', lvl: 16, foes: [ST, BS, ST], then: [BS, ST, PR] },
     { name: 'Library', lvl: 17, foes: ['Oswald Teichmüller'] },
@@ -437,7 +437,7 @@ const WORLDS = [
     { name: 'Mathematical Institute', lvl: 18, foes: [BS, ST, PR], then: [BS, BS, PR] },
     { name: 'Minister Rust', lvl: 18, foes: ['Minister Rust'] }
   ] },
-  { name: 'Moscow', scene: 'moscow', year: '1938', about: 'Stalin’s purges. Party level 19–22.', sells: ['rocket', 'dewar', ...COMMON], teaches: ['Recoil'], stages: [
+  { name: 'Moscow', scene: 'moscow', year: '1938', about: 'Stalin’s purges. Level 19–22.', sells: ['rocket', 'dewar', ...COMMON], teaches: ['Recoil'], stages: [
     { name: 'Low-Temperature Lab', lvl: 19, foes: [SA, PG, SA, IN, IN] },
     { name: 'Night Street', lvl: 20, foes: [SA, PG, SA], then: [PG, SA, IN] },
     { name: 'Night Train', lvl: 20, foes: ['Trofim Lysenko'] },
@@ -445,7 +445,7 @@ const WORLDS = [
     { name: 'Interrogation Room', lvl: 22, foes: [PG, SA, IN], then: [PG, PG, IN] },
     { name: 'Commissar Yezhov', lvl: 22, foes: ['Commissar Yezhov'] }
   ] },
-  { name: 'Buenos Aires', scene: 'buenos-aires', year: '1966', about: 'The Night of the Long Batons. Party level 23–26.', sells: ['slide', 'tape', ...COMMON], teaches: ['Chain rule'], stages: [
+  { name: 'Buenos Aires', scene: 'buenos-aires', year: '1966', about: 'The Night of the Long Batons. Level 23–26.', sells: ['slide', 'tape', ...COMMON], teaches: ['Chain rule'], stages: [
     { name: 'Obelisk', lvl: 23, foes: [GT, BO, GT, MC, MC] },
     { name: 'Plaza de Mayo', lvl: 23, foes: [GT, BO, GT], then: [BO, GT, MC] },
     { name: 'Café', lvl: 24, foes: ['Commissioner Margaride'] },
@@ -453,7 +453,7 @@ const WORLDS = [
     { name: 'Manzana de las Luces', lvl: 25, foes: [BO, GT, MC], then: [BO, BO, MC] },
     { name: 'General Onganía', lvl: 26, foes: ['General Onganía'] }
   ] },
-  { name: 'Silicon Valley', scene: 'silicon-valley', year: 'near future', about: 'Everyone’s work taken, and everyone replaced. Party level 27–30.', sells: ['qubit', 'offswitch', ...COMMON], teaches: ['Resonance'], stages: [
+  { name: 'Silicon Valley', scene: 'silicon-valley', year: 'near future', about: 'Everyone’s work taken, and everyone replaced. Level 27–30.', sells: ['qubit', 'offswitch', ...COMMON], teaches: ['Resonance'], stages: [
     { name: 'Server Farm', behind: 'servers', lvl: 27, foes: [DR, RO, DR, CB, CB] },
     { name: 'Drone Port', lvl: 27, foes: [DR, RO, DR], then: [RO, DR, CB] },
     { name: 'Data Mine', behind: 'servers', lvl: 28, foes: ['The Crawler'] },
@@ -1650,9 +1650,9 @@ function rushOver(g, type) {
   g.rush.on = false; g.battle = g.entry = null; g.screen = 'camp';
 }
 const RESTS = {
-  heal: { name: 'Heal', about: `${RUSH.rest * 100}% of max HP to everyone standing`, may: c => c.hp > 0 && c.hp < fullHp(c), give: c => c.hp = Math.min(fullHp(c), c.hp + roundUp(fullHp(c) * RUSH.rest)) },
-  mp: { name: 'Recharge', about: `${RUSH.rest * 100}% of max MP to everyone standing`, may: c => c.hp > 0 && c.mp < fullMp(c), give: c => c.mp = Math.min(fullMp(c), c.mp + roundUp(fullMp(c) * RUSH.rest)) },
-  revive: { name: 'Revive', about: `Everyone who has fallen, with ${RUSH.rest * 100}% HP`, may: c => c.hp <= 0, give: c => c.hp = roundUp(fullHp(c) * RUSH.rest) }
+  heal: { name: 'Heal', about: `${RUSH.rest * 100}% of max HP`, may: c => c.hp > 0 && c.hp < fullHp(c), give: c => c.hp = Math.min(fullHp(c), c.hp + roundUp(fullHp(c) * RUSH.rest)) },
+  mp: { name: 'Recharge', about: `${RUSH.rest * 100}% of max MP`, may: c => c.hp > 0 && c.mp < fullMp(c), give: c => c.mp = Math.min(fullMp(c), c.mp + roundUp(fullMp(c) * RUSH.rest)) },
+  revive: { name: 'Revive', about: `The fallen, with ${RUSH.rest * 100}% HP`, may: c => c.hp <= 0, give: c => c.hp = roundUp(fullHp(c) * RUSH.rest) }
 };
 const canRest = (g, k) => g.rush.due && team(g).some(RESTS[k].may);
 function rest(g, k) {
